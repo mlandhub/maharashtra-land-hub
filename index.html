@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra Land Hub | Plot Sale — Pen 4 Guntha & Mumbai 3.0</title>
+  <style>
+    :root {
+      --green: #14532d;
+      --green-2: #166534;
+      --gold: #d9a036;
+      --gold-dark: #b9821e;
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --text: #18201b;
+      --muted: #5b665f;
+      --border: #e2e6e3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 0.92rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.66rem; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.04em; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .lang-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-btn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; font-size: 1.1rem; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60; display: none; }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed; top: 0; right: -300px; width: 280px; max-width: 85vw; height: 100vh;
+      background: #fff; z-index: 70; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      transition: right 0.22s ease; box-shadow: -8px 0 28px rgba(0,0,0,0.14);
+    }
+    .drawer.open { right: 0; }
+
+    .drawer-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+      font-weight: 800; color: var(--green);
+    }
+    .drawer a { text-decoration: none; color: var(--text); font-weight: 600; padding: 11px 12px; border-radius: 10px; }
+    .drawer a:hover { background: #f1f6f3; color: var(--green); }
+
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 18px 28px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(11, 28, 18, 0.72) 0%, rgba(11, 28, 18, 0.55) 55%, rgba(11, 28, 18, 0.86) 100%),
+        url("assets/hero-mumbai3.png") center/cover no-repeat;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(20, 83, 45, 0.9);
+      border: 1px solid var(--gold);
+      color: #f6d58a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 { font-size: clamp(1.75rem, 6vw, 2.65rem); line-height: 1.18; margin-bottom: 12px; max-width: 780px; }
+    .hero p { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.92); max-width: 660px; margin-bottom: 20px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-gold {
+      background: var(--gold); color: #151b16; text-decoration: none; font-weight: 800;
+      padding: 13px 22px; border-radius: 999px; border: none; cursor: pointer;
+    }
+    .btn-outline {
+      background: rgba(15, 25, 19, 0.6); color: #fff; text-decoration: none; font-weight: 700;
+      padding: 13px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px; }
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { font-size: 1.45rem; color: var(--green); }
+    .section-head p { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card img.thumb { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
+
+    .tag { display: inline-block; background: #fef4dc; color: #8a5a00; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; width: fit-content; }
+    .card h3 { font-size: 1.14rem; margin-top: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+
+    .meta {
+      display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700;
+      color: var(--green-2); border-top: 1px dashed var(--border); padding-top: 10px;
+    }
+    .card-btn { display: block; text-align: center; text-decoration: none; background: var(--green); color: #fff; font-weight: 700; padding: 10px 14px; border-radius: 10px; }
+
+    .note-box {
+      margin-top: 24px; background: #fffbeb; border-left: 4px solid var(--gold);
+      padding: 14px 16px; border-radius: 10px; font-size: 0.9rem; color: #6b4e00;
+    }
+    .note-box ul { margin-top: 8px; padding-left: 18px; display: grid; gap: 6px; }
+
+    .inquiry-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: grid; gap: 12px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; font-size: 0.95rem; font-family: inherit;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0;
+    }
+    .bottom-nav a {
+      text-decoration: none; color: var(--muted); font-size: 0.76rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px;
+    }
+    .bottom-nav a.active { color: var(--green); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="Maharashtra Land Hub Logo" />
+      <div>
+        <div class="brand-title">MAHARASHTRA LAND HUB</div>
+        <div class="brand-sub" data-i18n="sub">PLOT SALE · MUMBAI 3.0 · ₹4 LAKH / GUNTHA</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <button class="lang-btn" id="langToggle" type="button">मराठी</button>
+      <button class="menu-btn" id="openDrawer" type="button" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-top">
+      <span>Maharashtra Land Hub</span>
+      <button id="closeDrawer" type="button" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+    </div>
+    <a href="#top" class="drawer-link" data-i18n="navHome">मुख्यपृष्ठ</a>
+    <a href="#plots" class="drawer-link" data-i18n="navPlots">विक्रीसाठी प्लॉट्स</a>
+    <a href="#check" class="drawer-link" data-i18n="navCheck">खरेदी पूर्व तपासणी</a>
+    <a href="#contact" class="drawer-link" data-i18n="navContact">ग्राहक चौकशी</a>
+    <a href="tel:+919082605462">📞 9082605462</a>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="badge" data-i18n="badge">PEN GROWTH CENTRE · ₹4 LAKH / GUNTHA</div>
+    <h1 data-i18n="heroTitle">Pen 4 Guntha Plot Sale — Mumbai 3.0 Corridor</h1>
+    <p data-i18n="heroDesc">अटल सेतू, नवी मुंबई आंतरराष्ट्रीय विमानतळ आणि अलिबाग-विरार कॉरिडॉर जवळ ग्राहकांसाठी प्लॉट विक्री पर्याय.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="#plots" data-i18n="ctaPlots">View Plots ↗</a>
+      <a class="btn-outline" href="https://wa.me/919082605462?text=Hello%2C%20I%20am%20a%20buyer%20inquiring%20about%20Pen%204%20Guntha%20plot%20sale." target="_blank" rel="noopener">WhatsApp: 9082605462</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="plots">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="plotsTitle">विक्रीसाठी उपलब्ध प्लॉट पर्याय</h2>
+          <p data-i18n="plotsSub">ग्राहकांसाठी दर: ₹4 लाख प्रति गुंठा (अंदाजे / वाटाघाटीयोग्य).</p>
+        </div>
+      </div>
+
+      <div class="chips" id="chips">
+        <button class="chip active" data-zone="all">All / सर्व</button>
+        <button class="chip" data-zone="pen">Pen 4 Guntha</button>
+        <button class="chip" data-zone="atal">Atal Setu</button>
+        <button class="chip" data-zone="nmia">NMIA</button>
+        <button class="chip" data-zone="corridor">Alibag–Virar</button>
+      </div>
+
+      <div class="grid" id="plotsGrid">
+        <article class="card" data-zone="pen corridor">
+          <img class="thumb" src="assets/pen.jpg" alt="Pen Growth Centre 4 Guntha Plot" />
+          <div class="card-body">
+            <div>
+              <span class="tag">Pen Growth Centre</span>
+              <h3 data-i18n="p1Title">Pen — 4 Guntha Plot for Sale</h3>
+              <p data-i18n="p1Desc">पेण ग्रोथ सेंटर पट्ट्यातील ४ गुंठा (४,३५६ चौ. फूट) प्लॉट विक्री पर्याय.</p>
+            </div>
+            <div>
+              <div class="meta"><span>₹4 Lakh / Guntha</span><span>Total: ₹16 Lakh</span></div>
+              <a class="card-btn" href="#contact" onclick="selectPlot('Pen — 4 Guntha (₹16 Lakh)')" data-i18n="inquireBtn">ग्राहक चौकशी करा</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-zone="atal">
+          <img class="thumb" src="assets/uran.jpg" alt="Atal Setu Connectivity Zone" />
+          <div class="card-body">
+            <div>
+              <span class="tag">Atal Setu Corridor</span>
+              <h3 data-i18n="p2Title">Atal Setu Connectivity Plots</h3>
+              <p data-i18n="p2Desc">अटल सेतू कनेक्टिव्हिटी पट्ट्यातील गुंतवणूक व विक्री पर्याय.</p>
+            </div>
+            <div>
+              <div class="meta"><span>₹4 Lakh / Guntha</span><span>On Inquiry</span></div>
+              <a class="card-btn" href="#contact" onclick="selectPlot('Atal Setu Zone')" data-i18n="inquireBtn">ग्राहक चौकशी करा</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-zone="nmia corridor">
+          <img class="thumb" src="assets/panvel.jpg" alt="NMIA & Panvel Growth Zone" />
+          <div class="card-body">
+            <div>
+              <span class="tag">NMIA & Panvel</span>
+              <h3 data-i18n="p3Title">Navi Mumbai Airport Belt Plots</h3>
+              <p data-i18n="p3Desc">नवी मुंबई आंतरराष्ट्रीय विमानतळ व अलिबाग-विरार कॉरिडॉर जवळ प्लॉट चौकशी.</p>
+            </div>
+            <div>
+              <div class="meta"><span>₹4 Lakh / Guntha</span><span>Buyer Desk</span></div>
+              <a class="card-btn" href="#contact" onclick="selectPlot('NMIA / Alibag-Virar Belt')" data-i18n="inquireBtn">ग्राहक चौकशी करा</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-box" id="check">
+        <strong data-i18n="checkTitle">खरेदी व्यवहार करण्यापूर्वी ग्राहकांनी तपासावे:</strong>
+        <ul>
+          <li data-i18n="c1">अधिकृत नियोजन व झोन: संबंधित जागा MMRDA/प्रादेशिक आराखडा, Green Zone, Forest/Coastal (CRZ) किंवा R-Zone मध्ये येते का याची अधिकृत खात्री करा.</li>
+          <li data-i18n="c2">कागदपत्रे: ७/१२ उतारा, ८-अ, फेरफार नोंदी, तुकडेबंदी कायद्याचा परिणाम आणि मोजणी/सीमांकन.</li>
+          <li data-i18n="c3">खर्चाचा हिशेब: ₹4 लाख/गुंठा दराव्यतिरिक्त स्टॅम्प ड्युटी, नोंदणी, वकील/सर्च रिपोर्ट आणि मार्गदर्शन/ब्रोकरेज शुल्क वेगळे मोजा.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top: 30px;">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="formTitle">ग्राहक चौकशी फॉर्म (Plot Buying)</h2>
+          <p data-i18n="formSub">तुमचा तपशील भरा — थेट 9082605462 WhatsApp वर चौकशी जाईल.</p>
+        </div>
+      </div>
+
+      <form class="inquiry-box" id="buyerForm">
+        <div class="form-grid">
+          <input type="text" id="bName" required placeholder="ग्राहकाचे नाव / Buyer Name" />
+          <input type="tel" id="bPhone" required placeholder="मोबाईल नंबर / Phone" />
+          <select id="bPlot">
+            <option value="Pen — 4 Guntha (₹16 Lakh)">Pen — 4 Guntha (₹16 Lakh)</option>
+            <option value="Atal Setu Zone">Atal Setu Zone</option>
+            <option value="NMIA / Alibag-Virar Belt">NMIA / Alibag-Virar Belt</option>
+          </select>
+        </div>
+        <textarea id="bNotes" rows="3" placeholder="अपेक्षित गुंठे, बजेट किंवा साइट व्हिजिटची वेळ..."></textarea>
+        <button class="btn-gold" type="submit" data-i18n="sendBtn">WhatsApp वर चौकशी पाठवा</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="#top" class="active"><span>⌂</span><span>Home</span></a>
+    <a href="#plots"><span>◎</span><span>Pen 4G</span></a>
+    <a href="#check"><span>✓</span><span>Check</span></a>
+    <a href="#contact"><span>✉</span><span>Buyer</span></a>
+  </nav>
+
+  <script>
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    document.getElementById("openDrawer").onclick = () => { drawer.classList.add("open"); backdrop.classList.add("open"); };
+    const closeMenu = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
+    document.getElementById("closeDrawer").onclick = closeMenu;
+    backdrop.onclick = closeMenu;
+    document.querySelectorAll(".drawer-link").forEach(a => a.onclick = closeMenu);
+
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll("#plotsGrid .card");
+    chips.forEach(chip => {
+      chip.onclick = () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const zone = chip.dataset.zone;
+        cards.forEach(card => {
+          const zones = card.dataset.zone || "";
+          card.style.display = (zone === "all" || zones.includes(zone)) ? "" : "none";
+        });
+      };
+    });
+
+    function selectPlot(val) {
+      const sel = document.getElementById("bPlot");
+      for (const opt of sel.options) {
+        if (opt.value === val) sel.value = val;
+      }
+    }
+
+    const i18n = {
+      en: {
+        sub: "PLOT SALE · MUMBAI 3.0 · ₹4 LAKH / GUNTHA",
+        navHome: "Home", navPlots: "Plots for Sale", navCheck: "Buyer Checklist", navContact: "Buyer Inquiry",
+        badge: "PEN GROWTH CENTRE · ₹4 LAKH / GUNTHA",
+        heroTitle: "Pen 4 Guntha Plot Sale — Mumbai 3.0 Corridor",
+        heroDesc: "Buyer-focused plot sale options near Atal Setu, Navi Mumbai International Airport and Alibag–Virar Corridor.",
+        ctaPlots: "View Plots ↗",
+        plotsTitle: "Plots Available for Sale", plotsSub: "Indicative buyer rate: ₹4 Lakh per Guntha (subject to terms).",
+        p1Title: "Pen — 4 Guntha Plot for Sale", p1Desc: "4 Guntha (4,356 sq.ft.) plot sale option in the Pen Growth Centre belt.",
+        p2Title: "Atal Setu Connectivity Plots", p2Desc: "Plot sale and investment options along the Atal Setu corridor.",
+        p3Title: "Navi Mumbai Airport Belt Plots", p3Desc: "Plot inquiries near NMIA and the Alibag–Virar corridor.",
+        inquireBtn: "Buyer Inquiry",
+        checkTitle: "Buyer Due-Diligence Checklist:",
+        c1: "Planning & Zone: Verify official zoning under MMRDA/Regional Plan, Green Zone, Forest/Coastal (CRZ) or R-Zone.",
+        c2: "Documents: Verify 7/12 extract, 8-A, mutation (ferfar) entries, fragmentation rules and boundary demarcation.",
+        c3: "Cost Breakdown: Stamp duty, registration, legal search and advisory/brokerage charges are separate from ₹4 Lakh/Guntha.",
+        formTitle: "Buyer Plot Inquiry", formSub: "Submit details to send a WhatsApp inquiry directly to 9082605462.",
+        sendBtn: "Send Inquiry on WhatsApp"
+      },
+      mr: {
+        sub: "PLOT SALE · MUMBAI 3.0 · ₹4 LAKH / GUNTHA",
+        navHome: "मुख्यपृष्ठ", navPlots: "विक्रीसाठी प्लॉट्स", navCheck: "खरेदी पूर्व तपासणी", navContact: "ग्राहक चौकशी",
+        badge: "PEN GROWTH CENTRE · ₹4 LAKH / GUNTHA",
+        heroTitle: "Pen 4 Guntha Plot Sale — Mumbai 3.0 Corridor",
+        heroDesc: "अटल सेतू, नवी मुंबई आंतरराष्ट्रीय विमानतळ आणि अलिबाग-विरार कॉरिडॉर जवळ ग्राहकांसाठी प्लॉट विक्री पर्याय.",
+        ctaPlots: "View Plots ↗",
+        plotsTitle: "विक्रीसाठी उपलब्ध प्लॉट पर्याय", plotsSub: "ग्राहकांसाठी दर: ₹4 लाख प्रति गुंठा (अंदाजे / वाटाघाटीयोग्य).",
+        p1Title: "Pen — 4 Guntha Plot for Sale", p1Desc: "पेण ग्रोथ सेंटर पट्ट्यातील ४ गुंठा (४,३५६ चौ. फूट) प्लॉट विक्री पर्याय.",
+        p2Title: "Atal Setu Connectivity Plots", p2Desc: "अटल सेतू कनेक्टिव्हिटी पट्ट्यातील गुंतवणूक व विक्री पर्याय.",
+        p3Title: "Navi Mumbai Airport Belt Plots", p3Desc: "नवी मुंबई आंतरराष्ट्रीय विमानतळ व अलिबाग-विरार कॉरिडॉर जवळ प्लॉट चौकशी.",
+        inquireBtn: "ग्राहक चौकशी करा",
+        checkTitle: "खरेदी व्यवहार करण्यापूर्वी ग्राहकांनी तपासावे:",
+        c1: "अधिकृत नियोजन व झोन: संबंधित जागा MMRDA/प्रादेशिक आराखडा, Green Zone, Forest/Coastal (CRZ) किंवा R-Zone मध्ये येते का याची अधिकृत खात्री करा.",
+        c2: "कागदपत्रे: ७/१२ उतारा, ८-अ, फेरफार नोंदी, तुकडेबंदी कायद्याचा परिणाम आणि मोजणी/सीमांकन.",
+        c3: "खर्चाचा हिशेब: ₹4 लाख/गुंठा दराव्यतिरिक्त स्टॅम्प ड्युटी, नोंदणी, वकील/सर्च रिपोर्ट आणि मार्गदर्शन/ब्रोकरेज शुल्क वेगळे मोजा.",
+        formTitle: "ग्राहक चौकशी फॉर्म (Plot Buying)", formSub: "तुमचा तपशील भरा — थेट 9082605462 WhatsApp वर चौकशी जाईल.",
+        sendBtn: "WhatsApp वर चौकशी पाठवा"
+      }
+    };
+
+    let lang = "mr";
+    const langBtn = document.getElementById("langToggle");
+    langBtn.onclick = () => {
+      lang = lang === "mr" ? "en" : "mr";
+      langBtn.textContent = lang === "mr" ? "मराठी" : "English";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+    };
+
+    document.getElementById("buyerForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const plot = document.getElementById("bPlot").value;
+      const notes = document.getElementById("bNotes").value.trim();
+      const text = `Buyer Plot Inquiry (Maharashtra Land Hub):%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0APlot: ${encodeURIComponent(plot)}%0ANotes: ${encodeURIComponent(notes)}`;
+      window.open(`https://wa.me/919082605462?text=${text}`, "_blank", "noopener");
+    };
+  </script>
+</body>
+</html>
