@@ -3,219 +3,572 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maharashtra Land Hub | Uran • Pen • Panvel</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="preview-bar" role="region" aria-label="Design Preview Mode">
-    <span>Preview Mode:</span>
-    <button type="button" class="preview-btn active" data-mode="desktop" onclick="setViewMode('desktop')">
-      Computer View
-    </button>
-    <button type="button" class="preview-btn" data-mode="mobile" onclick="setViewMode('mobile')">
-      Mobile View
-    </button>
-  </div>
+  <title>Maharashtra Land Hub | Uran • Pen • Panvel Land Investment</title>
+  <meta
+    name="description"
+    content="Maharashtra Land Hub - Residential plots, commercial land, agricultural land & investment opportunities in Uran, Pen, and Panvel. Mumbai 3.0 & Raigad-Pen Growth Centre."
+  />
+  <meta
+    name="keywords"
+    content="Maharashtra Land Hub, Uran plots, Pen growth centre, Panvel land investment, Mumbai 3.0, NA plots Raigad"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Maharashtra Land Hub | Uran • Pen • Panvel" />
+  <meta
+    property="og:description"
+    content="Building Dreams. Creating Legacies. Explore land & growth corridors in Uran, Pen, and Panvel."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://mlandhub.github.io/" />
 
-  <div id="viewportShell" class="viewport-shell">
-    <div class="topbar">
-      <div>+91 9082605462 &nbsp;|&nbsp; info@maharashtralandhub.in</div>
-      <div>Building Dreams. Creating Legacies.</div>
-    </div>
-
-    <header class="header">
-      <div class="brand-name">MAHARASHTRA LAND HUB</div>
-      <nav class="nav" aria-label="Main Navigation">
-        <a href="#hero" class="active">Home</a>
-        <a href="#properties">Our Properties</a>
-        <a href="#growth">Growth Zone</a>
-        <a href="#corridors">Corridors</a>
-        <a href="#register">Register</a>
-      </nav>
-      <a href="#register" class="btn-gold">Register</a>
-    </header>
-
-    <section id="hero" class="hero">
-      <h1>MAHARASHTRA LAND HUB</h1>
-      <p>
-        Land • Investment • Opportunities — Discover Land. Explore Growth. Build Your Future in
-        <strong>URAN | PEN | PANVEL</strong>.
-      </p>
-      <div style="margin-top: 22px;">
-        <a href="#properties" class="btn-gold">Explore Properties →</a>
-      </div>
-    </section>
-
-    <div class="usp-strip">
-      <div class="usp-item">Mumbai 3.0 Growth Zone</div>
-      <div class="usp-item">Atal Setu Connectivity</div>
-      <div class="usp-item">JNPA Port Advantage</div>
-      <div class="usp-item">Raigad–Pen Growth Centre</div>
-      <div class="usp-item">Long-Term Investment Potential</div>
-    </div>
-
-    <section id="properties" class="section">
-      <h2 class="section-title">Our Properties</h2>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-body">
-            <h3>Residential Plots</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Planned layouts near emerging civic &amp; transit belts.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Commercial Land</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              High-visibility frontage for warehousing &amp; retail.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Agricultural Land</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Fertile parcels across Uran, Pen &amp; Panvel talukas.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Investment Plots</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Medium- to long-term appreciation opportunities.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="growth" class="growth-section">
-      <div class="grid-2">
-        <div>
-          <h2 style="font-size: 32px; color: var(--gold-light);">Mumbai 3.0 Growth Zone</h2>
-          <p style="margin-top: 10px; color: #e2eff2;">
-            A new era of infrastructure, connectivity, and planned development across Uran, Pen, and Raigad.
-          </p>
-
-          <div class="growth-highlight">
-            <strong style="color: var(--gold-light);">Raigad–Pen Growth Centre (Highlight)</strong>
-            <ul>
-              <li>MMRDA PPP model greenfield growth centre (5 clusters / 16 villages reference).</li>
-              <li>15-minute city &amp; walk-to-work planning with ~$9B investment &amp; job targets.</li>
-              <li>Singapore master-planning / FDI reference: Surbana Jurong Infrastructure Pte. Ltd.</li>
-              <li>Always verify 7/12, zoning maps, and official GR/notifications before buying.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div id="register" class="form-card">
-          <h3 style="color: var(--teal-dark); font-size: 20px;">Register to Explore Our Properties</h3>
-          <form onsubmit="handleRegister(event)">
-            <input type="text" placeholder="Full Name" required />
-            <input type="tel" placeholder="Mobile Number" required />
-            <input type="text" placeholder="Your City" required />
-            <select required>
-              <option value="">Interested In: Select Option</option>
-              <option value="Land Investment" selected>Interested In : Land Investment</option>
-              <option value="Residential Plots">Residential Plots</option>
-              <option value="Commercial Land">Commercial Land</option>
-              <option value="Agricultural Land">Agricultural Land</option>
-            </select>
-            <label style="display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted);">
-              <input type="checkbox" required style="width: auto; margin: 0;" />
-              I agree to the privacy policy and terms.
-            </label>
-            <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; margin-top: 14px;">
-              Register Now →
-            </button>
-            <p id="formStatus" style="margin-top: 10px; font-size: 13px; color: var(--teal-dark); font-weight: 600;"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="corridors" class="section">
-      <h2 class="section-title">Key Investment Corridors</h2>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-body">
-            <h3>Uran Belt</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Atal Setu &amp; JNPA port-led logistics and connectivity.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Pen Growth Belt</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Raigad–Pen Growth Centre &amp; highway expansion corridor.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Panvel Belt</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Regional rail, expressway, and urban spillover demand.
-            </p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Due Diligence First</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Title verification, 7/12 checks, and clear boundary surveys.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-grid">
-        <div>
-          <div class="brand-name" style="color: var(--gold-light);">MAHARASHTRA LAND HUB</div>
-          <div class="footer-corridor" style="margin-top: 6px;">
-            Building Dreams. Creating Legacies.<br />
-            <a href="https://share.google/6iViAAvWMNhBUaWh8" target="_blank" rel="noopener noreferrer">
-              | URAN | PEN | PANVEL |
-            </a>
-          </div>
-        </div>
-
-        <div class="social-links" aria-label="Social Links">
-          <a href="https://share.google/6iViAAvWMNhBUaWh8" target="_blank" rel="noopener noreferrer" title="Google">G</a>
-          <a href="#register" title="YouTube">YT</a>
-          <a href="#register" title="Facebook">f</a>
-          <a href="#register" title="Instagram">IG</a>
-          <a href="#register" title="LinkedIn">in</a>
-        </div>
-      </div>
-    </footer>
-
-    <div class="copyright">
-      © 2026 Maharashtra Land Hub. All Rights Reserved. | Your Trusted Partner in Land Investment
-    </div>
-  </div>
-
-  <script>
-    function setViewMode(mode) {
-      const shell = document.getElementById("viewportShell");
-      const buttons = document.querySelectorAll(".preview-btn");
-      shell.classList.toggle("mobile-mode", mode === "mobile");
-      buttons.forEach((btn) => btn.classList.toggle("active", btn.dataset.mode === mode));
-    }
-
-    function handleRegister(event) {
-      event.preventDefault();
-      document.getElementById("formStatus").textContent =
-        "धन्यवाद! तुमची नोंदणी स्वीकारली आहे. आमची टीम लवकरच संपर्क करेल.";
-      event.target.reset();
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Maharashtra Land Hub",
+      "telephone": "+91-9082605462",
+      "email": "info@maharashtralandhub.in",
+      "areaServed": ["Uran", "Pen", "Panvel", "Raigad"],
+      "url": "https://mlandhub.github.io/",
+      "sameAs": ["https://share.google/6iViAAvWMNhBUaWh8"]
     }
   </script>
-</body>
-</html>
+
+  <style>
+    :root {
+      --teal-dark: #072c36;
+      --teal-mid: #0e4a59;
+      --gold: #d9a738;
+      --gold-light: #f3d27a;
+      --cream: #f8f3e6;
+      --ink: #122229;
+      --muted: #4e6169;
+      --white: #ffffff;
+      --border: rgba(7, 44, 54, 0.14);
+      --shadow: 0 14px 32px rgba(7, 44, 54, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: #e7ecef;
+      line-height: 1.55;
+    }
+
+    /* Topbar & Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: var(--teal-dark);
+      color: var(--gold-light);
+      font-size: 13px;
+    }
+    .topbar a { color: var(--gold-light); text-decoration: none; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 20px;
+      background: var(--white);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--teal-dark);
+    }
+    .logo-title { font-weight: 800; font-size: 17px; letter-spacing: 0.3px; }
+    .logo-sub { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+    .nav a:hover { background: var(--teal-dark); color: var(--gold-light); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--teal-dark);
+      background: transparent;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 24px;
+      background: linear-gradient(115deg, rgba(7,44,54,0.95) 0%, rgba(14,74,89,0.86) 60%, rgba(7,44,54,0.78) 100%);
+      color: var(--white);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; color: var(--gold-light); }
+    .hero p { margin-top: 14px; color: #e5eff2; max-width: 600px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(243,210,122,0.16);
+      border: 1px solid rgba(243,210,122,0.45);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .banner-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(243,210,122,0.4);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    /* USP Strip */
+    .usp-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+    .usp-item {
+      padding: 15px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section { max-width: 1200px; margin: 0 auto; padding: 44px 20px; }
+    .section-title { text-align: center; font-size: 28px; color: var(--teal-dark); margin-bottom: 24px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .card-visual {
+      height: 135px;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      color: var(--white);
+      font-weight: 700;
+      background-size: cover;
+      background-position: center;
+    }
+    .v-res { background: linear-gradient(180deg, rgba(14,74,89,0.25), rgba(7,44,54,0.92)), #145365; }
+    .v-com { background: linear-gradient(180deg, rgba(217,167,56,0.2), rgba(7,44,54,0.92)), #1d4954; }
+    .v-agr { background: linear-gradient(180deg, rgba(46,125,87,0.25), rgba(7,44,54,0.92)), #1c5742; }
+    .v-inv { background: linear-gradient(180deg, rgba(7,44,54,0.25), rgba(7,44,54,0.95)), #0b3a47; }
+    .card-body { padding: 16px; }
+    .card-body p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+    /* Growth & Enquiry */
+    .growth-wrap {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+      color: var(--white);
+      padding: 48px 20px;
+    }
+    .growth-inner { max-width: 1200px; margin: 0 auto; }
+    .growth-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.09);
+      border-left: 4px solid var(--gold);
+    }
+    .growth-box ul { margin-top: 8px; padding-left: 18px; font-size: 14px; }
+
+    .form-card {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 22px;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #c7d4d9;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    /* Map Section */
+    .map-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .map-pins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--cream); }
+    .pin-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-weight: 700;
+      color: var(--teal-dark);
+      cursor: pointer;
+    }
+    .pin-btn.active { background: var(--teal-dark); color: var(--gold-light); }
+
+    /* Footer */
+    .footer { background: var(--teal-dark); color: var(--white); padding: 32px 20px; }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-corridor a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-links a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .copyright {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      color: var(--teal-dark);
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #1ea852;
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 24, 30, 0.72);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px;
+      border: 2px solid var(--gold);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { border: none; background: transparent; font-size: 22px; cursor: pointer; color: var(--teal-dark); }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .header { padding: 10px 14px; }
+      .nav { width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+      .nav a { white-space: nowrap; font-size: 13px; }
+      .map-pins { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <a href="tel:+919082605462">+91 9082605462</a> &nbsp;|&nbsp;
+      <a href="mailto:info@maharashtralandhub.in">info@maharashtralandhub.in</a>
+    </div>
+    <div>Building Dreams. Creating Legacies.</div>
+  </div>
+
+  <header class="header">
+    <a href="#top" class="logo-wrap" aria-label="Maharashtra Land Hub Home">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#072c36" />
+        <path d="M10 26L24 13L38 26V36H10V26Z" stroke="#f3d27a" stroke-width="2.5" />
+        <path d="M18 36V27H30V36" stroke="#d9a738" stroke-width="2.5" />
+      </svg>
+      <div>
+        <div class="logo-title">MAHARASHTRA LAND HUB</div>
+        <div class="logo-sub">URAN • PEN • PANVEL</div>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#properties">Properties</a>
+      <a href="#growth">Growth Zone</a>
+      <a href="#corridors">Corridors</a>
+      <a href="#map-section">Maps</a>
+      <a href="#enquiry">Enquiry</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-outline" onclick="openModal('authModal')">Login / Register</button>
+      <a href="#enquiry" class="btn-gold">Enquiry</a>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>MAHARASHTRA LAND HUB</h1>
+        <p>
+          Land • Investment • Opportunities — Discover Land. Explore Growth. Build Your Future in
+          <strong>URAN | PEN | PANVEL</strong>.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">Mumbai 3.0</span>
+          <span class="badge">Atal Setu &amp; JNPA</span>
+          <span class="badge">Raigad–Pen Growth Centre</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+          <a href="#properties" class="btn-gold">Explore Properties →</a>
+          <a
+            href="https://wa.me/919082605462?text=Namaste%20Maharashtra%20Land%20Hub%2C%20I%20want%20details%20for%20Uran%2C%20Pen%20%26%20Panvel%20plots."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+            style="color: #f3d27a; border-color: #f3d27a;"
+          >
+            WhatsApp Now
+          </a>
+        </div>
+      </div>
+
+      <div class="banner-card">
+        <svg viewBox="0 0 400 210" width="100%" role="img" aria-label="Corridor Banner Illustration">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0e4a59" />
+              <stop offset="100%" stop-color="#072c36" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="210" rx="12" fill="url(#sky)" />
+          <circle cx="325" cy="52" r="24" fill="#f3d27a" opacity="0.9" />
+          <path d="M0 155 Q120 120 240 155 T400 145 L400 210 L0 210 Z" fill="#1b6b52" />
+          <path d="M0 175 L400 175" stroke="#d9a738" stroke-width="4" stroke-dasharray="10 8" />
+          <text x="20" y="38" fill="#f3d27a" font-size="16" font-weight="700">Growth Belt Overview</text>
+          <text x="20" y="60" fill="#ffffff" font-size="13">Uran • Pen • Panvel Connectivity</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="usp-strip">
+    <div class="usp-item">Mumbai 3.0 Growth Zone</div>
+    <div class="usp-item">Atal Setu Connectivity</div>
+    <div class="usp-item">JNPA Port Advantage</div>
+    <div class="usp-item">Raigad–Pen Growth Centre</div>
+    <div class="usp-item">Long-Term Investment Potential</div>
+  </div>
+
+  <section id="properties" class="section">
+    <h2 class="section-title">Our Properties</h2>
+    <div class="grid-4">
+      <article class="card">
+        <div class="card-visual v-res">Residential Plots</div>
+        <div class="card-body">
+          <h3>Residential Plots</h3>
+          <p>Planned layouts near emerging civic &amp; transit belts across Uran, Pen &amp; Panvel.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-visual v-com">Commercial Land</div>
+        <div class="card-body">
+          <h3>Commercial Land</h3>
+          <p>High-visibility frontage suited for warehousing, logistics, and retail hubs.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-visual v-agr">Agricultural Land</div>
+        <div class="card-body">
+          <h3>Agricultural Land</h3>
+          <p>Fertile parcels with clear approach access and long-term holding potential.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-visual v-inv">Investment Plots</div>
+        <div class="card-body">
+          <h3>Investment Plots</h3>
+          <p>Medium- to long-term appreciation parcels near major infrastructure corridors.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="growth" class="growth-wrap">
+    <div class="growth-inner grid-2">
+      <div>
+        <h2 style="font-size: 32px; color: var(--gold-light);">Mumbai 3.0 Growth Zone</h2>
+        <p style="margin-top: 10px; color: #e2eff2;">
+          A new era of infrastructure, connectivity, and planned development across Uran, Pen, and Raigad.
+        </p>
+
+        <div class="growth-box">
+          <strong style="color: var(--gold-light);">Raigad–Pen Growth Centre (Highlight)</strong>
+          <ul>
+            <li>MMRDA PPP model greenfield growth centre (5 clusters / 16 villages reference).</li>
+            <li>15-minute city &amp; walk-to-work planning with ~$9B investment &amp; job targets.</li>
+            <li>Singapore master-planning / FDI reference: Surbana Jurong Infrastructure Pte. Ltd.</li>
+            <li>Always verify 7/12, zoning maps, and official GR/notifications before buying.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="enquiry" class="form-card">
+        <h3 style="color: var(--teal-dark); font-size: 20px;">Enquiry Form</h3>
+        <form onsubmit="handleEnquiry(event)">
+          <input type="text" placeholder="Full Name" required />
+          <input type="tel" placeholder="Mobile Number" required />
+          <input type="text" placeholder="Your City" required />
+          <select required>
+            <option value="Land Investment" selected>Interested In : Land Investment</option>
+            <option value="Residential Plots">Residential Plots</option>
+            <option value="Commercial Land">Commercial Land</option>
+            <option value="Agricultural Land">Agricultural Land</option>
+          </select>
+          <textarea rows="2" placeholder="Preferred location (Uran / Pen / Panvel) or budget"></textarea>
+          <label style="display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted);">
+            <input type="checkbox" required style="width: auto; margin: 0;" />
+            I agree to the
+            <button type="button" onclick="openModal('privacyModal')" style="border:none;background:none;color:var(--teal-dark);font-weight:700;text-decoration:underline;cursor:pointer;">
+              Privacy Policy
+            </button>.
+          </label>
+          <button type="submit" class="btn-gold" style="width: 100%; margin-top: 14px;">Submit Enquiry →</button>
+          <p id="enquiryStatus" style="margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--teal-dark);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="corridors" class="section">
+    <h2 class="section-title">Key Investment Corridors</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-body">
+          <h3>Uran Belt</h3>
+          <p>Atal Setu &amp; JNPA port-led logistics and coastal connectivity.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Pen Growth Belt</h3>
+          <p>Raigad–Pen Growth Centre &amp; highway expansion corridor.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Panvel Belt</h3>
+          <p>Regional rail, expressway, and urban spillover demand.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Due Diligence First</h3>
+          <p>Title verification, 7/12 checks, and clear boundary surveys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map-section" class="section" style="padding-top: 0;">
+    <h2 class="section-title">Google Maps &amp; Corridor Locations</h2>
+    <div class="map-frame">
+      <div class="map-pins">
+        <button type="button" class="pin-btn active" onclick="switchMap('Uran', this)">Uran Corridor</button>
+        <button type="button" class="pin-btn" onclick="switchMap('Pen', this)">Pen Growth Centre</button>
+        <button type="button" class="pin-btn" onclick="switchMap('Panvel', this)">Panvel Belt</button>
+      </div>
+      <iframe
