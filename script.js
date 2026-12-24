@@ -1,5 +1,4 @@
-
-document.addEventListener('DOMContentLoaded', () => {
+alert('Maharashtra Land Hub JavaScript Working');
 
   const gate = document.getElementById('registerGate');
   const gateForm = document.getElementById('registerForm');
