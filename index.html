@@ -9,12 +9,12 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Poppins & Inter -->
+    <!-- Google Fonts: Inter, Poppins & Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Lucide Icons for crisp UI icons -->
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Tailwind Custom Configuration matching Logo Palette -->
@@ -51,7 +51,7 @@
             background-position: 0 0, 18px 18px;
         }
 
-        /* Custom scrollbar for modals and page */
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -66,107 +66,22 @@
             background: #F27D16;
         }
 
-        /* Smooth fade-in animation */
+        /* Smooth modal animation */
         @keyframes modalFadeIn {
             from { opacity: 0; transform: scale(0.96) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .animate-modal {
-            animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
 <body class="bg-[#F8FAFC] text-[#111827] font-sans antialiased selection:bg-brand-orange selection:text-white">
 
-    <!-- ========================================== -->
-    <!-- 1. GATED ENTRY MODAL                       -->
-    <!-- ========================================== -->
-    <div id="entryGateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D3B1E]/85 backdrop-blur-md overflow-y-auto">
-        <div class="animate-modal relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border-2 border-brand-orange/30 overflow-hidden my-auto p-6 sm:p-8">
-            <!-- Language Toggle inside Gate -->
-            <div class="flex justify-end mb-2">
-                <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
-                    <i data-lucide="languages" class="w-3.5 h-3.5"></i>
-                    <span class="lang-toggle-label">मराठी</span>
-                </button>
-            </div>
-            <!-- Brand Emblem Header -->
-            <div class="flex flex-col items-center text-center mb-6">
-                <!-- Actual Uploaded Brand Logo -->
-                <div class="w-28 h-28 mb-3 rounded-full shadow-lg ring-4 ring-brand-greenSoft bg-white overflow-hidden flex items-center justify-center">
-                    <img src="1000027826.webp" alt="MAHA RASHTRALAND HUB Logo"
-                         class="w-full h-full object-cover"
-                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/0D3B1E/F27D16?text=MR+HUB';">
-                </div>
-                <div class="text-xs font-display font-bold tracking-[0.2em] text-brand-green uppercase">
-                    MAHA RASHTRALAND <span class="text-brand-orange">—HUB—</span>
-                </div>
-                <h1 data-i18n="gateTitle" class="mt-2 text-xl sm:text-2xl font-extrabold text-brand-green leading-snug">
-                    Enter Premium Land & Investment Portal
-                </h1>
-                <p data-i18n="gateSubtitle" class="mt-1.5 text-sm text-[#4B5563]">
-                    Please fill in your details to unlock complete insights on Mumbai 3.0, Raigad-Pen Growth Centre, and Panvel NAINA.
-                </p>
-            </div>
-
-            <!-- Error Message Box -->
-            <div id="gateErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
-                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                <span id="gateErrorText">Please fill in all required fields accurately.</span>
-            </div>
-
-            <!-- Entry Form -->
-            <form id="entryGateForm" class="space-y-4">
-                <div>
-                    <label for="userName" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelName">Full Name</span> <span class="text-brand-orange">*</span></label>
-                    <input type="text" id="userName" required placeholder="e.g. Rajesh Patil"
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="userMobile" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelMobile">Mobile Number (10 digits)</span> <span class="text-brand-orange">*</span></label>
-                        <input type="tel" id="userMobile" required maxlength="10" placeholder="98XXXXXXXX"
-                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
-                    </div>
-                    <div>
-                        <label for="userEmail" data-i18n="labelEmail" class="block text-sm font-semibold text-gray-800 mb-1">Email (Optional)</label>
-                        <input type="email" id="userEmail" placeholder="name@email.com"
-                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="userInterest" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelInterest">Preferred Project</span> <span class="text-brand-orange">*</span></label>
-                    <select id="userInterest" required
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
-                        <option value="All Projects" data-i18n="optAll">All Projects (Mumbai 3.0, Pen & Panvel)</option>
-                        <option value="Mumbai 3.0 (KSC New Town)" data-i18n="optMumbai">Mumbai 3.0 (KSC New Town - MMRDA)</option>
-                        <option value="Raigad-Pen Growth Centre" data-i18n="optPen">Raigad-Pen Growth Centre</option>
-                        <option value="Panvel NAINA / TPS" data-i18n="optPanvel">Panvel NAINA / TPS Plan (CIDCO)</option>
-                    </select>
-                </div>
-
-                <button type="submit"
-                    class="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold text-base shadow-lg shadow-orange-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
-                    <span data-i18n="btnEnter">View Details / Enter Portal</span>
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </button>
-            </form>
-
-            <p class="mt-4 text-center text-xs text-gray-500 flex items-center justify-center gap-1.5">
-                <i data-lucide="shield-check" class="w-4 h-4 text-brand-green"></i>
-                <span data-i18n="gateSafe">Your information is 100% safe and confidential.</span>
-            </p>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MAIN PORTAL CONTENT (Unlocked after Entry) -->
-    <!-- ========================================== -->
+    <!-- MAIN PORTAL CONTENT (Immediately Visible — No Entry Gate / No Lock Screen) -->
     <div id="mainApp" class="min-h-screen flex flex-col">
 
-        <!-- 2. STICKY HEADER & NAVIGATION -->
+        <!-- STICKY HEADER & NAVIGATION -->
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-20">
@@ -193,33 +108,28 @@
                         <a href="#projects" onclick="openProjectModal('mumbai3')" data-i18n="navMumbai" class="hover:text-brand-orange transition">Mumbai 3.0</a>
                         <a href="#projects" onclick="openProjectModal('pen')" data-i18n="navPen" class="hover:text-brand-orange transition">Pen Growth Centre</a>
                         <a href="#projects" onclick="openProjectModal('panvel')" data-i18n="navPanvel" class="hover:text-brand-orange transition">Panvel NAINA (TPS)</a>
+                        <a href="#infrastructure" data-i18n="navInfra" class="hover:text-brand-orange transition">Infrastructure</a>
                         <a href="#comparison" data-i18n="navCompare" class="hover:text-brand-orange transition">Comparison</a>
                         <a href="#contact" data-i18n="navContact" class="hover:text-brand-orange transition">Contact</a>
                     </nav>
 
-                    <!-- Language Switch, User Greeting Badge & Reset Button -->
+                    <!-- Language Switch & Quick Call -->
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
+                        <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
                             <i data-lucide="languages" class="w-3.5 h-3.5"></i>
                             <span class="lang-toggle-label">मराठी</span>
                         </button>
-                        <div id="userGreetingBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green text-xs font-semibold">
-                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-orange"></i>
-                            <span id="headerUserName">Welcome</span>
-                        </div>
-                        <button onclick="resetGate()" title="Change Details / Logout"
-                            class="px-3 py-1.5 rounded-full border border-gray-300 hover:border-brand-orange hover:text-brand-orange text-xs font-semibold text-gray-600 transition flex items-center gap-1.5">
-                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                            <span data-i18n="btnLogout" class="hidden sm:inline">Logout</span>
-                        </button>
+                        <a href="tel:+919082605462" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-bold shadow-sm transition">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                            <span>+91 90826 05462</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </header>
 
-        <!-- 3. HERO SECTION -->
+        <!-- HERO SECTION -->
         <section id="home" class="hero-pattern relative overflow-hidden text-white py-16 sm:py-24">
-            <!-- Decorative Glow -->
             <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -234,20 +144,20 @@
                 </h1>
                 
                 <p data-i18n="heroDesc" class="mt-6 text-base sm:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
-                    Get accurate, legal, and master-planned project insights for <strong>Mumbai 3.0 (MMRDA & Singapore City Master Plan)</strong>, <strong>Raigad-Pen Growth Centre</strong>, and <strong>Panvel NAINA (TPS)</strong> at a single click.
+                    Get accurate, legal, and master-planned project insights for <strong>Mumbai 3.0 (MMRDA &amp; Singapore City Master Plan)</strong>, <strong>Raigad-Pen Growth Centre</strong>, and <strong>Panvel NAINA (TPS)</strong> at a single click.
                 </p>
 
                 <!-- Quick Jump Interactive Buttons -->
                 <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <button onclick="openProjectModal('mumbai3')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <button type="button" onclick="openProjectModal('mumbai3')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
                         <i data-lucide="building-2" class="w-5 h-5"></i>
                         <span data-i18n="btnExploreMumbai">Explore Mumbai 3.0</span>
                     </button>
-                    <button onclick="openProjectModal('pen')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <button type="button" onclick="openProjectModal('pen')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
                         <i data-lucide="trending-up" class="w-5 h-5 text-brand-amber"></i>
                         <span data-i18n="navPen">Pen Growth Centre</span>
                     </button>
-                    <button onclick="openProjectModal('panvel')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <button type="button" onclick="openProjectModal('panvel')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
                         <i data-lucide="map-pin" class="w-5 h-5 text-brand-amber"></i>
                         <span data-i18n="navPanvel">Panvel NAINA (TPS)</span>
                     </button>
@@ -275,7 +185,7 @@
             </div>
         </section>
 
-        <!-- 4. INTERACTIVE CLICK-TO-OPEN PROJECT HUBS -->
+        <!-- INTERACTIVE CLICK-TO-OPEN PROJECT HUBS -->
         <section id="projects" class="py-16 sm:py-20 bg-brand-greenSoft">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
@@ -292,4 +202,86 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     
                     <!-- CARD 1: Mumbai 3.0 -->
-                    <div onclick="openProjectModal('mumbai3')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-ora
+                    <div onclick="openProjectModal('mumbai3')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden flex flex-col">
+                        <div class="h-3 bg-gradient-to-r from-brand-green to-brand-orange"></div>
+                        <div class="p-7 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <span data-i18n="c1Badge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-brand-green text-xs font-bold border border-brand-green/15">
+                                    MMRDA Development
+                                </span>
+                                <div class="w-11 h-11 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center group-hover:bg-brand-orange group-hover:text-white transition">
+                                    <i data-lucide="building-2" class="w-6 h-6"></i>
+                                </div>
+                            </div>
+                            <h3 data-i18n="c1Title" class="text-xl sm:text-2xl font-extrabold text-brand-green group-hover:text-brand-orange transition">
+                                Mumbai 3.0 (KSC New Town)
+                            </h3>
+                            <p data-i18n="c1Desc" class="mt-3 text-sm text-[#4B5563] leading-relaxed">
+                                Known as 'Third Mumbai', this city is being developed by MMRDA with world-class master planning entrusted to <strong>Singapore City</strong> experts.
+                            </p>
+                            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c1L1">323.44 Sq. Km. area (Karnala-Sai-Chirner)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c1L2">Direct connectivity to Mumbai via Atal Setu (MTHL)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c1L3">Smart City, Data Centres &amp; Global Business Hubs</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto pt-6">
+                                <button type="button" class="w-full py-3 rounded-xl bg-brand-green group-hover:bg-brand-orange text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                                    <span data-i18n="btnViewDetails">View Full Details</span>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2: Raigad-Pen Growth Centre -->
+                    <div onclick="openProjectModal('pen')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden flex flex-col">
+                        <div class="h-3 bg-gradient-to-r from-brand-orange to-brand-amber"></div>
+                        <div class="p-7 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <span data-i18n="c2Badge" class="px-3 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-xs font-bold border border-orange-200">
+                                    Declared Growth Centre
+                                </span>
+                                <div class="w-11 h-11 rounded-2xl bg-green-50 text-brand-green flex items-center justify-center group-hover:bg-brand-green group-hover:text-white transition">
+                                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                                </div>
+                            </div>
+                            <h3 data-i18n="c2Title" class="text-xl sm:text-2xl font-extrabold text-brand-green group-hover:text-brand-orange transition">
+                                Raigad-Pen Growth Centre
+                            </h3>
+                            <p data-i18n="c2Desc" class="mt-3 text-sm text-[#4B5563] leading-relaxed">
+                                Officially declared by the State Government, this growth centre sits at the junction of the Alibaug-Virar Multimodal Corridor and Mumbai-Goa Highway.
+                            </p>
+                            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c2L1">Industrial, Logistics &amp; Residential development</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c2L2">Close proximity to JNPT Port &amp; Atal Setu</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
+                                    <span data-i18n="c2L3">Great opportunity for Agri-land &amp; NA plots</span>
+                                </li>
+                            </ul>
+                            <div class="mt-auto pt-6">
+                                <button type="button" class="w-full py-3 rounded-xl bg-brand-green group-hover:bg-brand-orange text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                                    <span data-i18n="btnViewDetails">View Full Details</span>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3: Panvel NAINA & TPS -->
+                    <div onclick="openProjectModal('panvel')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden f
