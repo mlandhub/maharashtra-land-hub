@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAHA RASHTRALAND HUB | Master Land & Infrastructure Portal</title>
+  <title>MAHA RASHTRALAND HUB | Master Land &amp; Infrastructure Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: linear-gradient(135deg, rgba(14, 59, 32, 0.94), rgba(27, 94, 50, 0.92)),
+      background: linear-gradient(135deg, rgba(14, 59, 32, 0.95), rgba(27, 94, 50, 0.93)),
                   radial-gradient(circle at 80% 20%, rgba(242, 125, 0, 0.35), transparent 55%);
       backdrop-filter: blur(8px);
       display: flex;
@@ -69,6 +69,9 @@
       justify-content: center;
       background: #fff;
       flex-shrink: 0;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 0.85rem;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; }
     .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); letter-spacing: 0.4px; }
@@ -88,6 +91,7 @@
       font-family: inherit;
       outline: none;
       transition: 0.2s;
+      background: #fff;
     }
     .field input:focus, .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242, 125, 0, 0.14); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -106,9 +110,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.15s, box-shadow 0.2s;
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(14, 59, 32, 0.25); }
     .btn-orange {
       background: var(--orange);
       color: #fff;
@@ -123,6 +125,7 @@
       justify-content: center;
       gap: 8px;
     }
+    .err-msg { color: #B91C1C; font-size: 0.85rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
 
     /* Main Portal */
     #portal { display: none; min-height: 100vh; }
@@ -152,15 +155,24 @@
       padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.18);
-      transition: 0.2s;
     }
     .nav-links a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .user-actions { display: flex; align-items: center; gap: 8px; }
     .user-pill {
       background: rgba(255,255,255,0.12);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
       border: 1px solid rgba(242,125,0,0.6);
+    }
+    .btn-reset {
+      background: transparent;
+      color: #FFD5A5;
+      border: 1px solid rgba(255,213,165,0.5);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
 
     .hero {
@@ -208,13 +220,13 @@
       padding: 22px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
-    .info-card:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: var(--shadow-lg); }
+    .info-card:hover { transform: translateY(-4px); border-color: var(--orange); }
     .tag {
       display: inline-block;
       font-size: 0.75rem;
@@ -230,7 +242,6 @@
     .info-card p { font-size: 0.9rem; color: var(--muted); }
     .open-hint { font-size: 0.84rem; font-weight: 700; color: var(--orange); display: flex; align-items: center; justify-content: space-between; }
 
-    /* Slide-over Drawer */
     #drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -287,8 +298,8 @@
   <section id="entry-gate" aria-label="Entry Form">
     <div class="gate-card">
       <div class="brand-row">
-        <div class="logo-box">
-          <img src="logo.png" alt="MAHA RASHTRALAND HUB Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-weight:800;color:#0E3B20;font-size:0.75rem\'>MRH</span>';" />
+        <div class="logo-box" id="gate-logo">
+          <img src="logo.png" alt="MAHA RASHTRALAND HUB Logo" onerror="this.remove(); document.getElementById('gate-logo').textContent='MRH';" />
         </div>
         <div>
           <div class="brand-title">MAHA RASHTRALAND HUB</div>
@@ -299,7 +310,7 @@
       <h1>मास्टर पोर्टलमध्ये प्रवेश करा</h1>
       <p class="lead">मुंबई ३.०, रायगड–पेण ग्रोथ सेंटर, पनवेल TPS/NAINA आणि महाप्रकल्पांची सविस्तर माहिती पाहण्यासाठी तुमचे तपशील भरा.</p>
 
-      <form id="gate-form">
+      <form id="gate-form" novalidate>
         <div class="field">
           <label for="cust-name">पूर्ण नाव *</label>
           <input id="cust-name" type="text" required placeholder="उदा. राजेश देशमुख" />
@@ -328,7 +339,8 @@
             <option value="प्रकल्प व कनेक्टिव्हिटी">प्रकल्प व कनेक्टिव्हिटी</option>
           </select>
         </div>
-        <button class="btn-primary" type="submit">Unlock Full Master Intelligence →</button>
+        <button class="btn-primary" id="unlock-btn" type="submit">Unlock Full Master Intelligence →</button>
+        <div class="err-msg" id="gate-err"></div>
       </form>
     </div>
   </section>
@@ -338,8 +350,8 @@
     <header>
       <div class="nav-wrap">
         <div class="brand-row" style="margin:0;">
-          <div class="logo-box" style="width:46px;height:46px;border-color:#F27D00;">
-            <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-weight:800;color:#0E3B20;font-size:0.7rem\'>MRH</span>';" />
+          <div class="logo-box" id="nav-logo" style="width:46px;height:46px;border-color:#F27D00;">
+            <img src="logo.png" alt="Logo" onerror="this.remove(); document.getElementById('nav-logo').textContent='MRH';" />
           </div>
           <div>
             <div class="brand-title" style="color:#fff;font-size:1rem;">MAHA RASHTRALAND HUB</div>
@@ -352,7 +364,10 @@
           <a href="#panvel">पनवेल TPS/NAINA</a>
           <a href="#infra">प्रकल्प व कॉरिडॉर</a>
         </nav>
-        <div class="user-pill" id="welcome-user">Welcome</div>
+        <div class="user-actions">
+          <div class="user-pill" id="welcome-user">Welcome</div>
+          <button class="btn-reset" type="button" onclick="resetEntry()">बदला</button>
+        </div>
       </div>
     </header>
 
@@ -364,22 +379,21 @@
           <p>कोणत्याही कार्डवर क्लिक करा — उजवीकडे त्वरित सविस्तर माहिती, सद्यस्थिती, कनेक्टिव्हिटी आणि थेट चौकशीचा पर्याय उघडेल.</p>
         </div>
         <div class="hero-stats">
-          <div class="stat-box"><strong>Mumbai 3.0</strong><span>MMRDA & Surbana Jurong</span></div>
+          <div class="stat-box"><strong>Mumbai 3.0</strong><span>MMRDA &amp; Surbana Jurong</span></div>
           <div class="stat-box"><strong>Pen Hub</strong><span>Raigad Growth Centre</span></div>
-          <div class="stat-box"><strong>Panvel</strong><span>TPS & NAINA Zones</span></div>
-          <div class="stat-box"><strong>Mega Links</strong><span>Atal Setu & NMIA</span></div>
+          <div class="stat-box"><strong>Panvel</strong><span>TPS &amp; NAINA Zones</span></div>
+          <div class="stat-box"><strong>Mega Links</strong><span>Atal Setu &amp; NMIA</span></div>
         </div>
       </div>
     </section>
 
     <main class="container">
-      <!-- मुंबई ३.० -->
       <div class="section-head" id="mumbai3">
         <h3>मुंबई ३.० (Mumbai 3.0)</h3>
         <span>क्लिक करून पूर्ण तपशील पहा</span>
       </div>
       <div class="cards-grid">
-        <article class="info-card" data-topic="mumbai3-mmrda">
+        <article class="info-card" onclick="openTopic('mumbai3-mmrda')">
           <div>
             <span class="tag green">नोडल एजन्सी</span>
             <h4>MMRDA विकास आराखडा</h4>
@@ -388,7 +402,7 @@
           <div class="open-hint">माहिती उघडा <span>→</span></div>
         </article>
 
-        <article class="info-card" data-topic="mumbai3-surbana">
+        <article class="info-card" onclick="openTopic('mumbai3-surbana')">
           <div>
             <span class="tag">मास्टर प्लॅन</span>
             <h4>Surbana Jurong (सिंगापूर)</h4>
@@ -397,7 +411,7 @@
           <div class="open-hint">माहिती उघडा <span>→</span></div>
         </article>
 
-        <article class="info-card" data-topic="mumbai3-hospital">
+        <article class="info-card" onclick="openTopic('mumbai3-hospital')">
           <div>
             <span class="tag">अपडेट / व्हेरिफिकेशन</span>
             <h4>नीता अंबानी हॉस्पिटल माहिती</h4>
@@ -407,13 +421,12 @@
         </article>
       </div>
 
-      <!-- रायगड–पेण ग्रोथ सेंटर -->
       <div class="section-head" id="growth">
         <h3>रायगड–पेण ग्रोथ सेंटर</h3>
         <span>घोषित ग्रोथ हबची माहिती</span>
       </div>
       <div class="cards-grid">
-        <article class="info-card" data-topic="pen-growth">
+        <article class="info-card" onclick="openTopic('pen-growth')">
           <div>
             <span class="tag green">ग्रोथ सेंटर</span>
             <h4>रायगड–पेण ग्रोथ सेंटर (पूर्ण माहिती)</h4>
@@ -423,13 +436,12 @@
         </article>
       </div>
 
-      <!-- पनवेल TPS व NAINA -->
       <div class="section-head" id="panvel">
         <h3>पनवेल — TPS प्लॅन आणि NAINA नियोजन</h3>
         <span>झोनिंग व नियोजन तुलना</span>
       </div>
       <div class="cards-grid">
-        <article class="info-card" data-topic="panvel-tps-naina">
+        <article class="info-card" onclick="openTopic('panvel-tps-naina')">
           <div>
             <span class="tag green">नगररचना</span>
             <h4>TPS प्लॅन vs NAINA Planning</h4>
@@ -439,13 +451,12 @@
         </article>
       </div>
 
-      <!-- प्रकल्प व कनेक्टिव्हिटी -->
       <div class="section-head" id="infra">
-        <h3>प्रकल्प व कनेक्टिव्हिटी (Completed & Upcoming)</h3>
+        <h3>प्रकल्प व कनेक्टिव्हिटी (Completed &amp; Upcoming)</h3>
         <span>रस्ते, विमानतळ, मेट्रो व कॉरिडॉर</span>
       </div>
       <div class="cards-grid">
-        <article class="info-card" data-topic="atal-nmia">
+        <article class="info-card" onclick="openTopic('atal-nmia')">
           <div>
             <span class="tag green">प्रमुख प्रकल्प</span>
             <h4>अटल सेतू व नवी मुंबई आंतरराष्ट्रीय विमानतळ</h4>
@@ -454,7 +465,7 @@
           <div class="open-hint">माहिती उघडा <span>→</span></div>
         </article>
 
-        <article class="info-card" data-topic="albag-virar-metro">
+        <article class="info-card" onclick="openTopic('albag-virar-metro')">
           <div>
             <span class="tag">कॉरिडॉर व मेट्रो</span>
             <h4>अलिबाग–विरार कॉरिडॉर व मेट्रो कनेक्टिव्हिटी</h4>
@@ -463,7 +474,7 @@
           <div class="open-hint">माहिती उघडा <span>→</span></div>
         </article>
 
-        <article class="info-card" data-topic="jnpt-karjat">
+        <article class="info-card" onclick="openTopic('jnpt-karjat')">
           <div>
             <span class="tag">रोड व लॉजिस्टिक्स</span>
             <h4>JNPT ते कर्जत रोड / कनेक्टिव्हिटी</h4>
@@ -480,14 +491,14 @@
   </div>
 
   <!-- 3. INSTANT SLIDE-OVER DRAWER -->
-  <div id="drawer-backdrop" role="dialog" aria-modal="true">
+  <div id="drawer-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeDrawer()">
     <aside class="drawer">
       <div class="drawer-top">
         <div>
           <span class="tag green" id="d-tag">तपशील</span>
           <h3 id="d-title" style="color:var(--green-dark);font-size:1.25rem;"></h3>
         </div>
-        <button class="close-btn" id="close-drawer" aria-label="बंद करा">✕</button>
+        <button class="close-btn" type="button" onclick="closeDrawer()" aria-label="बंद करा">✕</button>
       </div>
       <p id="d-summary" style="color:var(--muted);"></p>
       <ul id="d-points"></ul>
@@ -517,12 +528,4 @@
           "आंतरराष्ट्रीय दर्जाचे टाऊन प्लॅनिंग, झोनिंग व मोबिलिटी फ्रेमवर्क.",
           "हरित पट्टे, सार्वजनिक वाहतूक आणि कमर्शियल झोनचे संतुलन."
         ],
-        note: "टीप: अंतिम DPR व अंमलबजावणीचे टप्पे अधिकृत करारानुसार तपासा."
-      },
-      "mumbai3-hospital": {
-        tag: "व्हेरिफिकेशन आवश्यक",
-        title: "नीता अंबानी हॉस्पिटल माहिती",
-        summary: "मुंबई ३.० / नवी मुंबई पट्ट्यातील जागतिक दर्जाच्या आरोग्य सुविधेबाबतची माहिती ग्राहकाला पारदर्शकपणे देणे आवश्यक आहे.",
-        points: [
-          "प्रकल्पाची जागा, जमीन वाटप आणि मंजुरीचे अधिकृत दस्तऐवज ग्राहकासमोर स्पष्ट ठेवा.",
-          "केवळ मौखिक दाव्यांवर
+        note: "टीप: अंतिम DPR व अंमलबजावणीचे टप्पे अधिकृत करारानु
