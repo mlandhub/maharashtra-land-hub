@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062d38">
+  <meta name="description" content="Maharashtra Land Hub – explore land, property and investment opportunities across Uran, Pen and Panvel.">
+  <title>Maharashtra Land Hub | Land • Investment • Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#062d38;--navy2:#0a3e49;--gold:#f5c64d;--gold2:#d99c19;--cream:#fff7e8;--ink:#102e38;--muted:#62747a;--white:#fff;--shadow:0 12px 30px rgba(4,37,46,.14)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.container{width:min(1180px,92%);margin:auto}
+    .topbar{background:#032630;color:#fff;font-size:13px}.topbar .container{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 0}.top-info{display:flex;gap:22px;flex-wrap:wrap}.top-info a{white-space:nowrap}.tagline{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;font-weight:700}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);box-shadow:0 4px 18px rgba(0,0,0,.08);backdrop-filter:blur(12px)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-weight:800;line-height:.95;font-size:19px;letter-spacing:-.6px}.brand-mark{width:48px;height:42px;border:3px solid var(--navy);border-bottom:0;clip-path:polygon(50% 0,100% 48%,100% 100%,0 100%,0 48%);position:relative}.brand-mark:after{content:"";position:absolute;left:21px;top:13px;width:10px;height:19px;background:var(--gold);border:2px solid var(--navy)}.brand small{display:block;color:var(--gold2);font-size:12px;letter-spacing:2px;margin-top:4px}.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:700}.nav-links a:hover{color:#b17a08}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ffe18a,#e7a91e);color:#172a2e;font-weight:800;box-shadow:0 5px 14px rgba(190,133,15,.25);cursor:pointer}.menu-toggle{display:none;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 12px;font-size:20px}
+    .hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}.hero-inner{min-height:440px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;position:relative}.hero-copy{padding:55px 0;position:relative;z-index:2}.eyebrow{font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:800}.hero h1{font-size:clamp(38px,5vw,65px);line-height:.98;margin:12px 0 18px;letter-spacing:-2px}.hero h1 span{display:block;color:var(--gold)}.hero-rule{color:#f7d77e;font-weight:800;letter-spacing:1px;font-size:13px}.hero p{font-size:clamp(18px,2vw,25px);line-height:1.25;margin:20px 0}.hero p strong{color:var(--gold)}.hero-location{font-weight:800;letter-spacing:1px;margin:0 0 23px}.hero-image{height:440px;position:relative;margin-right:calc((100vw - min(1180px,92vw))/ -2);overflow:hidden}.hero-image img{width:100%;height:100%;object-fit:cover}.hero-image:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy),rgba(6,45,56,.08) 48%,transparent);z-index:1}.hero-copy .btn{padding:14px 25px}
+    .highlights{background:var(--cream);border-bottom:1px solid #f0dfbd}.highlight-grid{display:grid;grid-template-columns:repeat(5,1fr);padding:18px 0}.highlight{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;padding:5px 12px;border-right:1px solid #d9b45a;font-size:13px;font-weight:800}.highlight:last-child{border:0}.highlight b{font-size:23px;color:var(--navy)}
+    section{scroll-margin-top:90px}.section{padding:58px 0}.section-title{text-align:center;margin:0 0 28px;font-size:clamp(27px,3vw,36px);color:var(--navy)}.section-title:after{content:"";display:block;width:66px;height:4px;background:var(--gold);margin:12px auto 0;border-radius:5px}.property-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.property-card{border-radius:15px;overflow:hidden;box-shadow:var(--shadow);background:#fff;transition:.25s}.property-card:hover{transform:translateY(-5px)}.property-card img{height:155px;width:100%;object-fit:cover}.property-card a{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:14px;font-weight:800}.property-card a span:last-child{background:var(--gold);color:var(--navy);width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+    .growth{background:var(--navy);color:#fff;overflow:hidden}.growth-inner{display:grid;grid-template-columns:.72fr 1.28fr;min-height:340px;align-items:center}.growth-copy{padding:42px 35px 42px 0}.growth h2{font-size:clamp(30px,4vw,45px);line-height:1;margin:0 0 12px}.growth h2 span{color:var(--gold)}.growth p{font-size:18px;font-weight:700}.checks{list-style:none;padding:0;margin:18px 0 24px}.checks li{margin:9px 0}.checks li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;margin-right:10px}.growth-image{height:340px}.growth-image img{height:100%;width:100%;object-fit:cover;border-radius:150px 0 0 150px;border-left:8px solid var(--gold)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.why h2{font-size:32px;color:var(--navy);margin:0 0 20px}.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.benefit{background:var(--cream);border:1px solid #f0dfbd;border-radius:13px;padding:18px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.06);font-size:13px;font-weight:800}.benefit b{display:block;font-size:27px;margin-bottom:9px;color:var(--navy)}.quote{background:var(--cream);border-radius:18px;padding:28px;border-left:5px solid var(--gold)}.quote blockquote{font-family:"Playfair Display",serif;font-size:22px;line-height:1.4;margin:0 0 12px;color:var(--navy)}.quote p{margin:0;color:var(--muted);font-weight:700}
+    .register-section{background:#f8f2e7;padding:55px 0}.register-wrap{display:grid;grid-template-columns:1fr .8fr;gap:35px;align-items:center}.register-copy h2{font-size:36px;color:var(--navy);margin:0 0 12px}.register-copy p{font-size:17px;line-height:1.7;color:#52676d}.form-card{background:#fff;border-radius:18px;padding:25px;box-shadow:var(--shadow);border-top:6px solid var(--gold)}.form-card h3{margin:0 0 18px;color:var(--navy)}.form-card input,.form-card select{width:100%;padding:13px 14px;margin:0 0 12px;border:1px solid #d6dfe0;border-radius:9px;font:inherit;background:#fff}.consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#5e6b70;margin:3px 0 16px}.consent input{width:auto;margin:2px 0}.form-card button{width:100%;font-size:16px}
+    .footer{background:#032630;color:#fff;padding:35px 0 0}.footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.3fr .7fr;gap:25px;align-items:center;padding-bottom:28px}.footer .brand{color:#fff}.footer .brand-mark{border-color:#fff}.footer .brand small{color:var(--gold)}.footer-slogan{font-family:"Playfair Display",serif;color:var(--gold);font-style:italic;font-weight:700;font-size:18px}.footer p{font-size:13px;line-height:1.7;color:#e1e8e9}.socials{display:flex;gap:10px}.socials a{width:31px;height:31px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:12px;font-weight:900}.copyright{text-align:center;background:var(--gold);color:#172d33;padding:14px;font-size:12px;font-weight:700}
+    .notice{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#062d38;color:#fff;padding:12px 18px;border-radius:10px;z-index:50;box-shadow:var(--shadow);font-size:14px}
+    @media(max-width:900px){.nav-links{gap:13px;font-size:13px}.hero-inner{grid-template-columns:1fr 1fr}.hero-image{margin-right:-4vw}.property-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.topbar .container{justify-content:center;text-align:center}.top-info{justify-content:center;gap:8px 14px;font-size:11px}.tagline{display:none}.nav{min-height:66px}.brand{font-size:16px}.brand-mark{width:40px;height:36px}.menu-toggle{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;padding:14px 5% 20px;box-shadow:0 10px 15px rgba(0,0,0,.1);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 5px;border-bottom:1px solid #edf0ef}.hero-inner{display:flex;flex-direction:column;align-items:stretch;min-height:0}.hero-copy{padding:37px 0 28px}.hero h1{font-size:clamp(38px,11vw,54px)}.hero-image{height:220px;margin:0 -4.35vw}.hero-image:before{background:linear-gradient(0deg,rgba(6,45,56,.15),transparent)}.highlight-grid{grid-template-columns:repeat(2,1fr);gap:0;padding:8px 0}.highlight{font-size:11px;padding:12px 5px;border-right:0;border-bottom:1px solid #e6d5b2}.highlight:nth-child(odd){border-right:1px solid #d9b45a}.highlight:last-child{grid-column:1/-1;border-bottom:0}.section{padding:42px 0}.property-grid{gap:11px}.property-card img{height:115px}.property-card a{font-size:12px;padding:11px 9px}.property-card a span:last-child{width:23px;height:23px;flex:none}.growth-inner{grid-template-columns:1fr}.growth-copy{padding:35px 0 25px}.growth-image{height:220px;margin:0 -4.35vw}.growth-image img{border-radius:90px 0 0 0;border-left:6px solid var(--gold)}.why-grid{grid-template-columns:1fr;gap:22px}.why h2{font-size:28px}.benefit{padding:14px 7px;font-size:12px}.quote{padding:22px}.quote blockquote{font-size:19px}.register-wrap{grid-template-columns:1fr;gap:20px}.register-copy h2{font-size:29px}.form-card{padding:20px}.footer-grid{grid-template-columns:1fr 1fr;gap:20px}.footer-grid>div:nth-child(3){grid-column:1/-1}.footer-slogan{font-size:16px}.copyright{line-height:1.7;padding:12px 5%}}
+    @media(max-width:370px){.property-grid{grid-template-columns:1fr}.property-card img{height:160px}.footer-grid{grid-template-columns:1fr}.footer-grid>div:nth-child(3){grid-column:auto}.top-info a{white-space:normal}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container">
+    <div class="top-info"><a href="tel:+919082605462">☎ +91 9082605462</a><span>|</span><a href="mailto:info@maharashtralandhub.in">✉ info@maharashtralandhub.in</a><span>|</span><span>📍 Uran – Pen – Panvel</span></div>
+    <div class="tagline">Building Dreams. Creating Legacies.</div>
+  </div></div>
+  <header><div class="container nav">
+    <a class="brand" href="#home" aria-label="Maharashtra Land Hub home"><span class="brand-mark"></span><span>MAHARASHTRA<small>LAND HUB</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About Us</a><a href="#properties">Our Properties</a><a href="#growth">Growth Zone</a><a href="#why">Why Us</a><a href="#register">Enquiry</a><a href="#contact">Contact Us</a>
+    </nav>
+    <a class="nav-cta" href="#register">♟ Register</a>
+  </div></header>
+
+  <main>
+    <section class="hero" id="home"><div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">LAND • INVESTMENT • OPPORTUNITIES</div>
+        <h1>MAHARASHTRA <span>LAND HUB</span></h1>
+        <div class="hero-rule">━━━━━━  LAND • INVESTMENT • OPPORTUNITIES  ━━━━━━</div>
+        <p>Discover Land. Explore Growth.<br><strong>Build Your Future.</strong></p>
+        <div class="hero-location">📍 URAN | PEN | PANVEL</div>
+        <a class="btn" href="#properties">Explore Properties →</a>
+      </div>
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85" alt="Modern coastal city skyline and waterfront"></div>
+    </div></section>
+
+    <div class="highlights"><div class="container highlight-grid">
+      <div class="highlight"><b>↗</b><span>Mumbai 3.0<br>Growth Zone</span></div><div class="highlight"><b>⌁</b><span>Atal Setu<br>Connectivity</span></div><div class="highlight"><b>⚓</b><span>JNPA Port<br>Advantage</span></div><div class="highlight"><b>✈</b><span>Navi Mumbai<br>International Airport</span></div><div class="highlight"><b>▥</b><span>Long-Term<br>Investment Potential</span></div>
+    </div></div>
+
+    <section class="section" id="properties"><div class="container">
+      <h2 class="section-title">Our Properties</h2>
+      <div class="property-grid">
+        <article class="property-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="Green open land"><a href="#register"><span>⌂ &nbsp;Residential Plots</span><span>➜</span></a></article>
+        <article class="property-card"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Commercial buildings"><a href="#register"><span>▦ &nbsp;Commercial Land</span><span>➜</span></a></article>
+        <article class="property-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="Agricultural fields"><a href="#register"><span>❧ &nbsp;Agricultural Land</span><span>➜</span></a></article>
+        <article class="property-card"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Coastal landscape"><a href="#register"><span>⌖ &nbsp;Investment Plots</span><span>➜</span></a></article>
+      </div>
+    </div></section>
+
+    <section class="growth" id="growth"><div class="container growth-inner">
+      <div class="growth-copy"><div class="eyebrow">THE NEXT GROWTH DESTINATION</div><h2>Mumbai 3.0<br><span>Growth Zone</span></h2><p>A New Era of Growth in Uran – Pen – Raigad</p><ul class="checks"><li>Better Connectivity</li><li>Increasing Development</li><li>Long-Term Investment Potential</li></ul><a class="btn" href="#register">Know More →</a></div>
+      <div class="growth-image"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=85" alt="Expansive green landscape and development corridor"></div>
+    </div></section>
+
+    <section class="section" id="why"><div class="container why-grid">
+      <div class="why"><h2>Why Choose Us?</h2><div class="benefits">
+        <div class="benefit"><b>🤝</b>Trusted<br>Partner</div><div class="benefit"><b>🛡</b>Transparent<br>Deals</div><div class="benefit"><b>↗</b>Long-Term<br>Value</div><div class="benefit"><b>♟</b>Expert<br>Guidance</div>
+      </div></div>
+      <div class="quote"><blockquote>“Invest Today…<br>Grow Tomorrow…”</blockquote><p>Your trusted partner for land and investment opportunities across Uran, Pen and Panvel.</p></div>
+    </div></section>
+
+    <section class="register-section" id="register"><div class="container register-wrap">
+      <div class="register-copy"><div class="eyebrow">LET'S FIND YOUR OPPORTUNITY</div><h2>Start Your Property Journey</h2><p>Tell us what you are looking for. Our team can get in touch to discuss land and property opportunities in Uran, Pen and Panvel.</p><p><strong>Call:</strong> <a href="tel:+919082605462">+91 9082605462</a><br><strong>Email:</strong> <a href="mailto:info@maharashtralandhub.in">info@maharashtralandhub.in</a></p></div>
+      <form class="form-card" id="enquiryForm"><h3>Register to Explore Our Properties</h3>
+        <input type="text" id="fullName" placeholder="Full Name" autocomplete="name" required>
+        <input type="tel" id="mobile" placeholder="Mobile Number" inputmode="tel" pattern="[0-9+\-\s]{10,15}" required>
+        <input type="text" id="city" placeholder="Your City" autocomplete="address-level2" required>
+        <select id="interest" required><option value="">Interested In</option><option>Residential Plots</option><option>Commercial Land</option><option>Agricultural Land</option><option>Investment Plots</option><option>General Enquiry</option></select>
+        <label class="consent"><input type="checkbox" required><span>I agree to be contacted regarding my enquiry.</span></label>
+        <button class="btn" type="submit">Register Now →</button>
+        <p style="font-size:11px;color:#718086;margin:12px 0 0">Submitting opens WhatsApp with your enquiry details. No information is stored on this website.</p>
+      </form>
+    </div></section>
+  </main>
+
+  <footer class="footer" id="contact"><div class="container footer-grid">
+    <a class="brand" href="#home"><span class="brand-mark"></span><span>MAHARASHTRA<small>LAND HUB</small></span></a>
+    <div class="footer-slogan">Building Dreams.<br>Creating Legacies.<p>URAN | PEN | RAIGAD</p></div>
+    <div><strong>Contact Us</strong><p>📍 Uran – Pen – Panvel<br>☎ <a href="tel:+919082605462">+91 9082605462</a><br>✉ <a href="mailto:info@maharashtralandhub.in">info@maharashtralandhub.in</a></p></div>
+    <div><strong>Follow Us</strong><p class="socials"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a></p></div>
+  </div><div class="copyright">© <span id="year">2026</span> Maharashtra Land Hub. All Rights Reserved. &nbsp; | &nbsp; Your Trusted Partner in Land Investment</div></footer>
+  <div class="notice" id="notice" role="status"></div>
+
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=document.getElementById('fullName').value.trim();
+      const mobile=document.getElementById('mobile').value.trim();
+      const city=document.getElementById('city').value.trim();
+      const interest=document.getElementById('interest').value;
+      const message=`Hello Maharashtra Land Hub,%0A%0AI would like to enquire about your property opportunities.%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(mobile)}%0ACity: ${encodeURIComponent(city)}%0AInterested in: ${encodeURIComponent(interest)}`;
+      window.open(`https://wa.me/919082605462?text=${message}`,'_blank','noopener');
+    });
+  </script>
+</body>
+</html>
