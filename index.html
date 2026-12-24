@@ -1,286 +1,405 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAHA RASHTRALAND —HUB— | Premium Land & Investment Portal</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter, Poppins & Noto Sans Devanagari -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Tailwind Custom Configuration matching Logo Palette -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            green: '#0D3B1E',
-                            greenLight: '#16522C',
-                            greenSoft: '#F3F6F4',
-                            orange: '#F27D16',
-                            amber: '#F59E0B',
-                            orangeDark: '#EA580C',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Inter"', '"Noto Sans Devanagari"', '"Poppins"', 'sans-serif'],
-                        display: ['"Poppins"', '"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Subtle geometric pattern overlay for hero */
-        .hero-pattern {
-            background-color: #0D3B1E;
-            background-image: radial-gradient(rgba(242, 125, 22, 0.12) 1px, transparent 1px),
-                              radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F3F6F4;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #0D3B1E;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F27D16;
-        }
-
-        /* Smooth modal animation */
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.96) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .animate-modal {
-            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAHA RASHTRALAND —HUB—</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #0d3b1e;
+      --green-2: #16542c;
+      --orange: #f27d16;
+      --orange-2: #d96707;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #112016;
+      --muted: #4b5d52;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--green); }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green); }
+    .brand-fallback {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    }
+    .brand strong { display: block; font-size: 15px; letter-spacing: 0.4px; }
+    .brand span { font-size: 11px; color: var(--orange-2); font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, a.btn {
+      font: inherit; font-weight: 700; font-size: 13px;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--green); cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .hero {
+      background: radial-gradient(circle at top right, #1f6b3a, var(--green) 65%);
+      color: #fff; padding: 52px 18px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.15; margin-bottom: 14px; }
+    .hero h1 span { color: #ffb35c; }
+    .hero p { max-width: 720px; color: #e2efe6; font-size: 16px; margin-bottom: 22px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px; padding: 16px;
+    }
+    .stat strong { display: block; font-size: 24px; color: #ffb35c; }
+    .stat span { font-size: 13px; color: #e8f3ec; }
+    section { padding: 48px 18px; }
+    .section-title { text-align: center; margin-bottom: 26px; }
+    .section-title h2 { font-size: 28px; color: var(--green); margin-bottom: 6px; }
+    .section-title p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; border-top: 5px solid var(--orange); display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 8px 24px rgba(13,59,30,0.06);
+    }
+    .badge {
+      align-self: flex-start; background: #fff2e6; color: var(--orange-2);
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .card h3 { font-size: 20px; color: var(--green); }
+    .card p { color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; font-size: 14px; color: var(--text); display: grid; gap: 6px; }
+    .card .btn-green { margin-top: auto; width: 100%; }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+    th { background: var(--green); color: #fff; }
+    footer { background: var(--green); color: #e6f2ea; padding: 32px 18px; text-align: center; }
+    footer .links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .wa-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: #1ea952; color: #fff; border: none; border-radius: 999px;
+      padding: 13px 18px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+      border-radius: 18px; padding: 22px; border-top: 6px solid var(--green);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { color: var(--green); font-size: 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .tab-panel { background: var(--bg); padding: 16px; border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--green); }
+    .field input, .field select {
+      padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); font: inherit; background: #fff;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 200;
+      background: var(--green); color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-weight: 700; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+  </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#111827] font-sans antialiased selection:bg-brand-orange selection:text-white">
+<body>
 
-    <!-- MAIN PORTAL CONTENT (Immediately Visible — No Entry Gate / No Lock Screen) -->
-    <div id="mainApp" class="min-h-screen flex flex-col">
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">
+      <img src="1000027826.webp" alt="Logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='grid';" />
+      <div id="logoFallback" class="brand-fallback" style="display:none;">MRH</div>
+      <div>
+        <strong>MAHA RASHTRALAND</strong>
+        <span>— HUB —</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button type="button" id="langBtn" onclick="toggleLang()">मराठी</button>
+      <a class="btn btn-green" href="tel:+919082605462" id="callBtn">Call +91 90826 05462</a>
+      <button type="button" class="btn-primary" id="fillBtn" onclick="openLeadModal()">Fill Details</button>
+    </div>
+  </div>
+</header>
 
-        <!-- STICKY HEADER & NAVIGATION -->
-        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-20">
-                    <!-- Brand Logo -->
-                    <a href="#home" class="flex items-center gap-3 group">
-                        <div class="w-12 h-12 rounded-full shrink-0 transition-transform group-hover:scale-105 bg-white shadow-sm overflow-hidden border border-brand-green/20 flex items-center justify-center">
-                            <img src="1000027826.webp" alt="MAHA RASHTRALAND HUB Logo"
-                                 class="w-full h-full object-cover"
-                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/0D3B1E/F27D16?text=MRH';">
-                        </div>
-                        <div>
-                            <div class="font-display font-extrabold text-brand-green text-base sm:text-lg leading-none tracking-tight">
-                                MAHA <span class="text-brand-orange">RASHTRALAND</span>
-                            </div>
-                            <div class="text-[11px] font-display font-bold tracking-[0.25em] text-[#4B5563] mt-0.5">
-                                — HUB —
-                            </div>
-                        </div>
-                    </a>
+<div id="top" class="hero">
+  <div class="container">
+    <h1 id="heroTitle">Secure Investments in Maharashtra's <span>Future Growth Hubs</span></h1>
+    <p id="heroSub">Complete, click-to-open details for Mumbai 3.0 (MMRDA &amp; Singapore City Master Plan), Raigad-Pen Growth Centre, and Panvel NAINA (TPS).</p>
+    <div class="hero-btns">
+      <button type="button" class="btn-primary" onclick="openProjectModal('mumbai3')">Explore Mumbai 3.0</button>
+      <button type="button" onclick="openProjectModal('pen')">Pen Growth Centre</button>
+      <button type="button" onclick="openProjectModal('panvel')">Panvel NAINA (TPS)</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>323.44</strong><span>Sq. Km. Mumbai 3.0 Area</span></div>
+      <div class="stat"><strong>MMRDA</strong><span>Singapore City Master Plan</span></div>
+      <div class="stat"><strong>40%</strong><span>NAINA TPS Developed Return</span></div>
+      <div class="stat"><strong>100%</strong><span>Direct Advisory Support</span></div>
+    </div>
+  </div>
+</div>
 
-                    <!-- Desktop Navigation -->
-                    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
-                        <a href="#home" data-i18n="navHome" class="hover:text-brand-orange transition">Home</a>
-                        <a href="#projects" onclick="openProjectModal('mumbai3')" data-i18n="navMumbai" class="hover:text-brand-orange transition">Mumbai 3.0</a>
-                        <a href="#projects" onclick="openProjectModal('pen')" data-i18n="navPen" class="hover:text-brand-orange transition">Pen Growth Centre</a>
-                        <a href="#projects" onclick="openProjectModal('panvel')" data-i18n="navPanvel" class="hover:text-brand-orange transition">Panvel NAINA (TPS)</a>
-                        <a href="#infrastructure" data-i18n="navInfra" class="hover:text-brand-orange transition">Infrastructure</a>
-                        <a href="#comparison" data-i18n="navCompare" class="hover:text-brand-orange transition">Comparison</a>
-                        <a href="#contact" data-i18n="navContact" class="hover:text-brand-orange transition">Contact</a>
-                    </nav>
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2 id="secTitle">Click any project to view full details</h2>
+      <p id="secSub">Overview, connectivity, and investment highlights open immediately.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">MMRDA Development</span>
+        <h3>Mumbai 3.0 (KSC New Town)</h3>
+        <p>Developed by MMRDA with master planning entrusted to Singapore City consortium experts.</p>
+        <ul>
+          <li>Karnala–Sai–Chirner growth belt</li>
+          <li>Atal Setu (MTHL) &amp; Navi Mumbai Airport access</li>
+          <li>Commercial, data centre &amp; smart city zones</li>
+        </ul>
+        <button type="button" class="btn-green" onclick="openProjectModal('mumbai3')">View Full Details</button>
+      </article>
 
-                    <!-- Language Switch & Quick Call -->
-                    <div class="flex items-center gap-2 sm:gap-3">
-                        <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
-                            <i data-lucide="languages" class="w-3.5 h-3.5"></i>
-                            <span class="lang-toggle-label">मराठी</span>
-                        </button>
-                        <a href="tel:+919082605462" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-bold shadow-sm transition">
-                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-                            <span>+91 90826 05462</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </header>
+      <article class="card">
+        <span class="badge">Declared Growth Centre</span>
+        <h3>Raigad-Pen Growth Centre</h3>
+        <p>Officially declared growth centre near the Alibaug–Virar Multimodal Corridor and Mumbai–Goa Highway.</p>
+        <ul>
+          <li>Industrial, logistics &amp; residential expansion</li>
+          <li>Proximity to JNPT &amp; Atal Setu</li>
+          <li>Agri-land &amp; NA plot opportunities</li>
+        </ul>
+        <button type="button" class="btn-green" onclick="openProjectModal('pen')">View Full Details</button>
+      </article>
 
-        <!-- HERO SECTION -->
-        <section id="home" class="hero-pattern relative overflow-hidden text-white py-16 sm:py-24">
-            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <article class="card">
+        <span class="badge">NAINA &amp; TPS Planning</span>
+        <h3>Panvel NAINA (TPS)</h3>
+        <p>Planned Town Planning Schemes (TPS) inside CIDCO's NAINA influence area.</p>
+        <ul>
+          <li>Structured roads, utilities &amp; green buffers</li>
+          <li>Faster clarity on plot reconstitution</li>
+          <li>Strong airport-led appreciation</li>
+        </ul>
+        <button type="button" class="btn-green" onclick="openProjectModal('panvel')">View Full Details</button>
+      </article>
+    </div>
+  </div>
+</section>
 
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-brand-amber text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span data-i18n="heroBadge">Maharashtra's Trusted Land Investment Hub</span>
-                </span>
-                
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-4xl mx-auto">
-                    <span data-i18n="heroTitle1">Secure Investments in Maharashtra's</span> <span data-i18n="heroTitle2" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber to-brand-orange">Future Growth Hubs</span>
-                </h1>
-                
-                <p data-i18n="heroDesc" class="mt-6 text-base sm:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
-                    Get accurate, legal, and master-planned project insights for <strong>Mumbai 3.0 (MMRDA &amp; Singapore City Master Plan)</strong>, <strong>Raigad-Pen Growth Centre</strong>, and <strong>Panvel NAINA (TPS)</strong> at a single click.
-                </p>
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Corridor</th>
+            <th>Authority / Plan</th>
+            <th>Key Driver</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mumbai 3.0</strong></td>
+            <td>MMRDA + Singapore City Master Plan</td>
+            <td>Atal Setu, Airport, Smart City</td>
+            <td><button type="button" onclick="openProjectModal('mumbai3')">Open</button></td>
+          </tr>
+          <tr>
+            <td><strong>Raigad-Pen</strong></td>
+            <td>Declared Growth Centre</td>
+            <td>Multimodal Corridor, Logistics</td>
+            <td><button type="button" onclick="openProjectModal('pen')">Open</button></td>
+          </tr>
+          <tr>
+            <td><strong>Panvel NAINA</strong></td>
+            <td>CIDCO NAINA TPS</td>
+            <td>TPS Layout, Airport Proximity</td>
+            <td><button type="button" onclick="openProjectModal('panvel')">Open</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-                <!-- Quick Jump Interactive Buttons -->
-                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-                    <button type="button" onclick="openProjectModal('mumbai3')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
-                        <i data-lucide="building-2" class="w-5 h-5"></i>
-                        <span data-i18n="btnExploreMumbai">Explore Mumbai 3.0</span>
-                    </button>
-                    <button type="button" onclick="openProjectModal('pen')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
-                        <i data-lucide="trending-up" class="w-5 h-5 text-brand-amber"></i>
-                        <span data-i18n="navPen">Pen Growth Centre</span>
-                    </button>
-                    <button type="button" onclick="openProjectModal('panvel')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
-                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-amber"></i>
-                        <span data-i18n="navPanvel">Panvel NAINA (TPS)</span>
-                    </button>
-                </div>
+<footer>
+  <strong>MAHA RASHTRALAND — HUB —</strong>
+  <div class="links">
+    <a class="btn btn-primary" href="tel:+919082605462">Call: +91 90826 05462</a>
+    <button type="button" onclick="openLeadModal()">Fill Client Details</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919082605462?text=Hello%20MAHA%20RASHTRALAND%20HUB%2C%20please%20share%20project%20details.">WhatsApp</a>
+  </div>
+  <small>© 2026 MAHA RASHTRALAND HUB</small>
+</footer>
 
-                <!-- Trust Stats -->
-                <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">323.44</div>
-                        <div data-i18n="stat1" class="text-xs sm:text-sm text-gray-200 mt-1">Sq. Km. Mumbai 3.0 Area</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">MMRDA</div>
-                        <div data-i18n="stat2" class="text-xs sm:text-sm text-gray-200 mt-1">Singapore City Master Plan</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">40%</div>
-                        <div data-i18n="stat3" class="text-xs sm:text-sm text-gray-200 mt-1">NAINA TPS Developed Return</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">100%</div>
-                        <div data-i18n="stat4" class="text-xs sm:text-sm text-gray-200 mt-1">Transparent Information</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/919082605462?text=Hello%20MAHA%20RASHTRALAND%20HUB%2C%20I%20want%20details.">WhatsApp</a>
 
-        <!-- INTERACTIVE CLICK-TO-OPEN PROJECT HUBS -->
-        <section id="projects" class="py-16 sm:py-20 bg-brand-greenSoft">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span data-i18n="projEyebrow" class="text-brand-orange font-bold text-sm uppercase tracking-wider">Key Growth Centres</span>
-                    <h2 data-i18n="projHeading" class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-green">
-                        Click any project below to view complete details instantly
-                    </h2>
-                    <p data-i18n="projSub" class="mt-3 text-[#4B5563] text-sm sm:text-base">
-                        Explore the master plan, connectivity, and investment benefits for each major development hub.
-                    </p>
-                </div>
+<!-- Project Details Modal -->
+<div class="modal-backdrop" id="projectModal" onclick="backdropClose(event, 'projectModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="pmTitle">Project Details</h3>
+      <button type="button" onclick="closeModal('projectModal')">✕</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-overview" onclick="switchTab('overview')">Overview</button>
+      <button type="button" class="tab" id="tab-connect" onclick="switchTab('connect')">Connectivity</button>
+      <button type="button" class="tab" id="tab-invest" onclick="switchTab('invest')">Investment</button>
+    </div>
+    <div class="tab-panel" id="pmBody"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn-primary" onclick="closeModal('projectModal');openLeadModal(currentProject);">Request Callback</button>
+      <a class="btn btn-green" href="tel:+919082605462">Call Now</a>
+    </div>
+  </div>
+</div>
 
-                <!-- 3-Card Interactive Grid -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    
-                    <!-- CARD 1: Mumbai 3.0 -->
-                    <div onclick="openProjectModal('mumbai3')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden flex flex-col">
-                        <div class="h-3 bg-gradient-to-r from-brand-green to-brand-orange"></div>
-                        <div class="p-7 flex-1 flex flex-col">
-                            <div class="flex items-center justify-between mb-4">
-                                <span data-i18n="c1Badge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-brand-green text-xs font-bold border border-brand-green/15">
-                                    MMRDA Development
-                                </span>
-                                <div class="w-11 h-11 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center group-hover:bg-brand-orange group-hover:text-white transition">
-                                    <i data-lucide="building-2" class="w-6 h-6"></i>
-                                </div>
-                            </div>
-                            <h3 data-i18n="c1Title" class="text-xl sm:text-2xl font-extrabold text-brand-green group-hover:text-brand-orange transition">
-                                Mumbai 3.0 (KSC New Town)
-                            </h3>
-                            <p data-i18n="c1Desc" class="mt-3 text-sm text-[#4B5563] leading-relaxed">
-                                Known as 'Third Mumbai', this city is being developed by MMRDA with world-class master planning entrusted to <strong>Singapore City</strong> experts.
-                            </p>
-                            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c1L1">323.44 Sq. Km. area (Karnala-Sai-Chirner)</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c1L2">Direct connectivity to Mumbai via Atal Setu (MTHL)</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c1L3">Smart City, Data Centres &amp; Global Business Hubs</span>
-                                </li>
-                            </ul>
-                            <div class="mt-auto pt-6">
-                                <button type="button" class="w-full py-3 rounded-xl bg-brand-green group-hover:bg-brand-orange text-white font-bold text-sm transition flex items-center justify-center gap-2">
-                                    <span data-i18n="btnViewDetails">View Full Details</span>
-                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+<!-- Lead / Fill Details Modal -->
+<div class="modal-backdrop" id="leadModal" onclick="backdropClose(event, 'leadModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Fill Client Details</h3>
+      <button type="button" onclick="closeModal('leadModal')">✕</button>
+    </div>
+    <form onsubmit="submitLead(event)">
+      <div class="field">
+        <label for="leadName">Full Name</label>
+        <input id="leadName" type="text" required placeholder="Enter your name" />
+      </div>
+      <div class="field">
+        <label for="leadPhone">Mobile Number</label>
+        <input id="leadPhone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+      </div>
+      <div class="field">
+        <label for="leadProject">Interested Project</label>
+        <select id="leadProject">
+          <option value="Mumbai 3.0 (MMRDA & Singapore City Master Plan)">Mumbai 3.0</option>
+          <option value="Raigad-Pen Growth Centre">Raigad-Pen Growth Centre</option>
+          <option value="Panvel NAINA (TPS)">Panvel NAINA (TPS)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;">Submit &amp; Send on WhatsApp</button>
+    </form>
+  </div>
+</div>
 
-                    <!-- CARD 2: Raigad-Pen Growth Centre -->
-                    <div onclick="openProjectModal('pen')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden flex flex-col">
-                        <div class="h-3 bg-gradient-to-r from-brand-orange to-brand-amber"></div>
-                        <div class="p-7 flex-1 flex flex-col">
-                            <div class="flex items-center justify-between mb-4">
-                                <span data-i18n="c2Badge" class="px-3 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-xs font-bold border border-orange-200">
-                                    Declared Growth Centre
-                                </span>
-                                <div class="w-11 h-11 rounded-2xl bg-green-50 text-brand-green flex items-center justify-center group-hover:bg-brand-green group-hover:text-white transition">
-                                    <i data-lucide="trending-up" class="w-6 h-6"></i>
-                                </div>
-                            </div>
-                            <h3 data-i18n="c2Title" class="text-xl sm:text-2xl font-extrabold text-brand-green group-hover:text-brand-orange transition">
-                                Raigad-Pen Growth Centre
-                            </h3>
-                            <p data-i18n="c2Desc" class="mt-3 text-sm text-[#4B5563] leading-relaxed">
-                                Officially declared by the State Government, this growth centre sits at the junction of the Alibaug-Virar Multimodal Corridor and Mumbai-Goa Highway.
-                            </p>
-                            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c2L1">Industrial, Logistics &amp; Residential development</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c2L2">Close proximity to JNPT Port &amp; Atal Setu</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i>
-                                    <span data-i18n="c2L3">Great opportunity for Agri-land &amp; NA plots</span>
-                                </li>
-                            </ul>
-                            <div class="mt-auto pt-6">
-                                <button type="button" class="w-full py-3 rounded-xl bg-brand-green group-hover:bg-brand-orange text-white font-bold text-sm transition flex items-center justify-center gap-2">
-                                    <span data-i18n="btnViewDetails">View Full Details</span>
-                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+<div class="toast" id="toast"></div>
 
-                    <!-- CARD 3: Panvel NAINA & TPS -->
-                    <div onclick="openProjectModal('panvel')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-orange transition-all duration-300 overflow-hidden f
+<script>
+  const PROJECTS = {
+    mumbai3: {
+      title: "Mumbai 3.0 (MMRDA & Singapore City Master Plan)",
+      overview: "MMRDA is driving the Mumbai 3.0 growth vision with master planning inputs linked to Singapore City consortium expertise across the Karnala–Sai–Chirner belt.",
+      connect: "Direct access via Atal Setu (MTHL), Navi Mumbai International Airport, coastal/expressway links, and suburban/metro corridors.",
+      invest: "Long-horizon commercial, institutional, and land-banking corridor. Always verify 7/12, 8A, reservation, and authority notifications before booking."
+    },
+    pen: {
+      title: "Raigad-Pen Growth Centre",
+      overview: "Declared growth centre positioned to absorb spillover industrial, warehousing, and residential demand in Raigad district.",
+      connect: "Linked to Mumbai–Goa Highway, Alibaug–Virar Multimodal Corridor, JNPT, and Panvel–Pen rail/road routes.",
+      invest: "Suitable for medium-to-long-term NA and agri-land buyers who verify title chain, zoning, and road frontage."
+    },
+    panvel: {
+      title: "Panvel NAINA (TPS)",
+      overview: "Town Planning Schemes (TPS) under NAINA bring structured plots, arterial roads, and amenity spaces compared to unorganized layouts.",
+      connect: "Minutes from Navi Mumbai International Airport, Mumbai–Pune Expressway, and Panvel multimodal hub.",
+      invest: "Prioritize sanctioned TPS notifications, clear demarcation, and encumbrance-free documentation."
+    }
+  };
+
+  let currentProject = "mumbai3";
+  let currentTab = "overview";
+  let isMarathi = false;
+
+  function openProjectModal(key) {
+    currentProject = PROJECTS[key] ? key : "mumbai3";
+    currentTab = "overview";
+    renderProjectModal();
+    document.getElementById("projectModal").classList.add("open");
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    renderProjectModal();
+  }
+
+  function renderProjectModal() {
+    const p = PROJECTS[currentProject];
+    document.getElementById("pmTitle").textContent = p.title;
+    document.getElementById("pmBody").textContent = p[currentTab] || p.overview;
+    ["overview", "connect", "invest"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("active", t === currentTab);
+    });
+  }
+
+  function openLeadModal(projectKey) {
+    const sel = document.getElementById("leadProject");
+    if (projectKey === "pen") sel.value = "Raigad-Pen Growth Centre";
+    else if (projectKey === "panvel") sel.value = "Panvel NAINA (TPS)";
+    else sel.value = "Mumbai 3.0 (MMRDA & Singapore City Master Plan)";
+    document.getElementById("leadModal").classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function backdropClose(e, id) {
+    if (e.target.id === id) closeModal(id);
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    const name = document.getElementById("leadName").value.trim();
+    const phone = document.getElementById("leadPhone").value.trim();
+    const proj = document.getElementById("leadProject").value;
+    const msg = encodeURIComponent(`Hello MAHA RASHTRALAND HUB, Name: ${name}, Phone:${phone}, Project: ${proj}`); showToast("Details saved. Opening WhatsApp..."); closeModal("leadModal"); window.open(`https://wa.me/919082605462?text=${msg}`, "_blank", "noopener");
+  }
+
+  function toggleLang() {
+    isMarathi = !isMarathi;
+    document.getElementById("langBtn").textContent = isMarathi ? "English" : "मराठी";
+    document.getElementById("heroTitle").innerHTML = isMarathi
+      ? 'महाराष्ट्राच्या <span>भविष्यातील ग्रोथ हबमध्ये</span> सुरक्षित गुंतवणूक'
+      : 'Secure Investments in Maharashtra\'s <span>Future Growth Hubs</span>';
+    document.getElementById("secTitle").textContent = isMarathi
+      ? "पूर्ण माहितीसाठी कोणत्याही प्रकल्पावर क्लिक करा"
+      : "Click any project to view full details";
+    document.getElementById("fillBtn").textContent = isMarathi ? "माहिती भरा" : "Fill Details";
+  }
+
+  function showToast(text) {
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+  }
+</script>
+</body>
+</html>
