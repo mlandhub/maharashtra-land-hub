@@ -1,531 +1,295 @@
+```html
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAHA RASHTRALAND HUB | Master Land &amp; Infrastructure Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green-dark: #0E3B20;
-      --green-mid: #1B5E32;
-      --orange: #F27D00;
-      --orange-soft: #FFF3E6;
-      --bg: #F6F8F5;
-      --card: #FFFFFF;
-      --ink: #122117;
-      --muted: #526358;
-      --border: #DCE5DF;
-      --shadow: 0 12px 32px rgba(14, 59, 32, 0.08);
-      --shadow-lg: 0 24px 60px rgba(14, 59, 32, 0.16);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHA RASHTRALAND —HUB— | Premium Land & Investment Portal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons for crisp UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
+    <!-- Tailwind Custom Configuration matching Logo Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0D3B1E',
+                            greenLight: '#16522C',
+                            greenSoft: '#F3F6F4',
+                            orange: '#F27D16',
+                            amber: '#F59E0B',
+                            orangeDark: '#EA580C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans Devanagari"', '"Poppins"', 'sans-serif'],
+                        display: ['"Poppins"', '"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-    /* Entry Gate Overlay */
-    #entry-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: linear-gradient(135deg, rgba(14, 59, 32, 0.95), rgba(27, 94, 50, 0.93)),
-                  radial-gradient(circle at 80% 20%, rgba(242, 125, 0, 0.35), transparent 55%);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .gate-card {
-      width: 100%;
-      max-width: 500px;
-      background: #fff;
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--shadow-lg);
-      border-top: 6px solid var(--orange);
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .logo-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 3px solid var(--green-dark);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      flex-shrink: 0;
-      font-weight: 800;
-      color: var(--green-dark);
-      font-size: 0.85rem;
-    }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); letter-spacing: 0.4px; }
-    .brand-sub { font-size: 0.82rem; color: var(--orange); font-weight: 700; }
+    <style>
+        /* Subtle geometric pattern overlay for hero */
+        .hero-pattern {
+            background-color: #0D3B1E;
+            background-image: radial-gradient(rgba(242, 125, 22, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
 
-    .gate-card h1 { font-size: 1.35rem; color: var(--green-dark); margin-bottom: 6px; }
-    .gate-card p.lead { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+        /* Custom scrollbar for modals and page */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3F6F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D3B1E;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F27D16;
+        }
 
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--green-dark); }
-    .field input, .field select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-      transition: 0.2s;
-      background: #fff;
-    }
-    .field input:focus, .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242, 125, 0, 0.14); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-orange {
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .err-msg { color: #B91C1C; font-size: 0.85rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
-
-    /* Main Portal */
-    #portal { display: none; min-height: 100vh; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(14, 59, 32, 0.97);
-      color: #fff;
-      border-bottom: 3px solid var(--orange);
-      padding: 12px 24px;
-    }
-    .nav-wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-links a {
-      color: #EAF3EC;
-      text-decoration: none;
-      font-size: 0.88rem;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    .nav-links a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
-    .user-actions { display: flex; align-items: center; gap: 8px; }
-    .user-pill {
-      background: rgba(255,255,255,0.12);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      border: 1px solid rgba(242,125,0,0.6);
-    }
-    .btn-reset {
-      background: transparent;
-      color: #FFD5A5;
-      border: 1px solid rgba(255,213,165,0.5);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, var(--green-dark) 0%, var(--green-mid) 65%, #266E3E 100%);
-      color: #fff;
-      padding: 46px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; }
-    .badge {
-      display: inline-block;
-      background: var(--orange);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .hero h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
-    .hero p { color: #E2EFE6; font-size: 1rem; max-width: 650px; }
-    .hero-stats {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 18px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .stat-box { background: rgba(14,59,32,0.55); padding: 14px; border-radius: 12px; }
-    .stat-box strong { display: block; font-size: 1.15rem; color: #FFB259; }
-    .stat-box span { font-size: 0.8rem; color: #DCECE1; }
-
-    .container { max-width: 1220px; margin: 0 auto; padding: 36px 24px 64px; }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 28px 0 16px; flex-wrap: wrap; }
-    .section-head h3 { font-size: 1.35rem; color: var(--green-dark); border-left: 5px solid var(--orange); padding-left: 12px; }
-    .section-head span { font-size: 0.86rem; color: var(--muted); }
-
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .info-card:hover { transform: translateY(-4px); border-color: var(--orange); }
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--orange-soft);
-      color: #B85A00;
-      margin-bottom: 8px;
-    }
-    .tag.green { background: #E7F4EC; color: var(--green-dark); }
-    .info-card h4 { font-size: 1.12rem; color: var(--green-dark); margin-bottom: 6px; }
-    .info-card p { font-size: 0.9rem; color: var(--muted); }
-    .open-hint { font-size: 0.84rem; font-weight: 700; color: var(--orange); display: flex; align-items: center; justify-content: space-between; }
-
-    #drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 24, 15, 0.55);
-      z-index: 900;
-      display: none;
-      justify-content: flex-end;
-    }
-    .drawer {
-      width: 100%;
-      max-width: 520px;
-      height: 100%;
-      background: #fff;
-      padding: 28px;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .drawer-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
-    .close-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--bg); font-size: 1.2rem; cursor: pointer; font-weight: 700;
-    }
-    .drawer ul { padding-left: 18px; display: grid; gap: 8px; color: var(--ink); font-size: 0.94rem; }
-    .note-box {
-      background: #FFF9EE;
-      border-left: 4px solid var(--orange);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      color: #5E3A08;
-    }
-
-    footer {
-      background: var(--green-dark);
-      color: #DCECE1;
-      padding: 24px;
-      text-align: center;
-      font-size: 0.88rem;
-      border-top: 4px solid var(--orange);
-    }
-
-    @media (max-width: 820px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-  </style>
+        /* Smooth fade-in animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-[#F8FAFC] text-[#111827] font-sans antialiased selection:bg-brand-orange selection:text-white">
 
-  <!-- 1. ENTRY GATE MODAL -->
-  <section id="entry-gate" aria-label="Entry Form">
-    <div class="gate-card">
-      <div class="brand-row">
-        <div class="logo-box" id="gate-logo">
-          <img src="logo.png" alt="MAHA RASHTRALAND HUB Logo" onerror="this.remove(); document.getElementById('gate-logo').textContent='MRH';" />
-        </div>
-        <div>
-          <div class="brand-title">MAHA RASHTRALAND HUB</div>
-          <div class="brand-sub">LAND • GROWTH CENTRES • CONNECTIVITY</div>
-        </div>
-      </div>
+    <!-- ========================================== -->
+    <!-- 1. GATED ENTRY MODAL                       -->
+    <!-- ========================================== -->
+    <div id="entryGateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D3B1E]/85 backdrop-blur-md overflow-y-auto">
+        <div class="animate-modal relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border-2 border-brand-orange/30 overflow-hidden my-auto p-6 sm:p-8">
+            <!-- Language Toggle inside Gate -->
+            <div class="flex justify-end mb-2">
+                <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
+                    <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                    <span class="lang-toggle-label">मराठी</span>
+                </button>
+            </div>
+            <!-- Brand Emblem Header -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <!-- Actual Uploaded Brand Logo -->
+                <div class="w-28 h-28 mb-3 rounded-full shadow-lg ring-4 ring-brand-greenSoft bg-white overflow-hidden flex items-center justify-center">
+                    <img src="1000027826.webp" alt="MAHA RASHTRALAND HUB Logo"
+                         class="w-full h-full object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/0D3B1E/F27D16?text=MR+HUB';">
+                </div>
+                <div class="text-xs font-display font-bold tracking-[0.2em] text-brand-green uppercase">
+                    MAHA RASHTRALAND <span class="text-brand-orange">—HUB—</span>
+                </div>
+                <h1 data-i18n="gateTitle" class="mt-2 text-xl sm:text-2xl font-extrabold text-brand-green leading-snug">
+                    Enter Premium Land & Investment Portal
+                </h1>
+                <p data-i18n="gateSubtitle" class="mt-1.5 text-sm text-[#4B5563]">
+                    Please fill in your details to unlock complete insights on Mumbai 3.0, Raigad-Pen Growth Centre, and Panvel NAINA.
+                </p>
+            </div>
 
-      <h1>मास्टर पोर्टलमध्ये प्रवेश करा</h1>
-      <p class="lead">मुंबई ३.०, रायगड–पेण ग्रोथ सेंटर, पनवेल TPS/NAINA आणि महाप्रकल्पांची सविस्तर माहिती पाहण्यासाठी तुमचे तपशील भरा.</p>
+            <!-- Error Message Box -->
+            <div id="gateErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span id="gateErrorText">Please fill in all required fields accurately.</span>
+            </div>
 
-      <form id="gate-form" novalidate>
-        <div class="field">
-          <label for="cust-name">पूर्ण नाव *</label>
-          <input id="cust-name" type="text" required placeholder="उदा. राजेश देशमुख" />
+            <!-- Entry Form -->
+            <form id="entryGateForm" class="space-y-4">
+                <div>
+                    <label for="userName" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelName">Full Name</span> <span class="text-brand-orange">*</span></label>
+                    <input type="text" id="userName" required placeholder="e.g. Rajesh Patil"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="userMobile" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelMobile">Mobile Number (10 digits)</span> <span class="text-brand-orange">*</span></label>
+                        <input type="tel" id="userMobile" required maxlength="10" placeholder="98XXXXXXXX"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
+                    </div>
+                    <div>
+                        <label for="userEmail" data-i18n="labelEmail" class="block text-sm font-semibold text-gray-800 mb-1">Email (Optional)</label>
+                        <input type="email" id="userEmail" placeholder="name@email.com"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="userInterest" class="block text-sm font-semibold text-gray-800 mb-1"><span data-i18n="labelInterest">Preferred Project</span> <span class="text-brand-orange">*</span></label>
+                    <select id="userInterest" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition text-sm bg-gray-50 focus:bg-white">
+                        <option value="All Projects" data-i18n="optAll">All Projects (Mumbai 3.0, Pen & Panvel)</option>
+                        <option value="Mumbai 3.0 (KSC New Town)" data-i18n="optMumbai">Mumbai 3.0 (KSC New Town - MMRDA)</option>
+                        <option value="Raigad-Pen Growth Centre" data-i18n="optPen">Raigad-Pen Growth Centre</option>
+                        <option value="Panvel NAINA / TPS" data-i18n="optPanvel">Panvel NAINA / TPS Plan (CIDCO)</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold text-base shadow-lg shadow-orange-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                    <span data-i18n="btnEnter">View Details / Enter Portal</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-xs text-gray-500 flex items-center justify-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-green"></i>
+                <span data-i18n="gateSafe">Your information is 100% safe and confidential.</span>
+            </p>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="cust-phone">मोबाईल / WhatsApp *</label>
-            <input id="cust-phone" type="tel" required placeholder="98XXXXXXXX" />
-          </div>
-          <div class="field">
-            <label for="cust-budget">अंदाजे बजेट</label>
-            <select id="cust-budget">
-              <option value="₹25L - ₹60L">₹25L – ₹60L</option>
-              <option value="₹60L - ₹1.5Cr">₹60L – ₹1.5Cr</option>
-              <option value="₹1.5Cr+">₹1.5Cr+</option>
-              <option value="फक्त माहिती / संशोधन">फक्त माहिती / संशोधन</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="cust-interest">कोणत्या विभागात रस आहे?</label>
-          <select id="cust-interest">
-            <option value="मुंबई ३.० (Mumbai 3.0)">मुंबई ३.० (Mumbai 3.0)</option>
-            <option value="रायगड–पेण ग्रोथ सेंटर">रायगड–पेण ग्रोथ सेंटर</option>
-            <option value="पनवेल TPS आणि NAINA">पनवेल TPS आणि NAINA</option>
-            <option value="प्रकल्प व कनेक्टिव्हिटी">प्रकल्प व कनेक्टिव्हिटी</option>
-          </select>
-        </div>
-        <button class="btn-primary" id="unlock-btn" type="submit">Unlock Full Master Intelligence →</button>
-        <div class="err-msg" id="gate-err"></div>
-      </form>
     </div>
-  </section>
 
-  <!-- 2. MAIN PORTAL -->
-  <div id="portal">
-    <header>
-      <div class="nav-wrap">
-        <div class="brand-row" style="margin:0;">
-          <div class="logo-box" id="nav-logo" style="width:46px;height:46px;border-color:#F27D00;">
-            <img src="logo.png" alt="Logo" onerror="this.remove(); document.getElementById('nav-logo').textContent='MRH';" />
-          </div>
-          <div>
-            <div class="brand-title" style="color:#fff;font-size:1rem;">MAHA RASHTRALAND HUB</div>
-            <div class="brand-sub" style="font-size:0.72rem;">MMRDA • NAINA • INFRA BRIEF</div>
-          </div>
-        </div>
-        <nav class="nav-links">
-          <a href="#mumbai3">मुंबई ३.०</a>
-          <a href="#growth">पेण ग्रोथ सेंटर</a>
-          <a href="#panvel">पनवेल TPS/NAINA</a>
-          <a href="#infra">प्रकल्प व कॉरिडॉर</a>
-        </nav>
-        <div class="user-actions">
-          <div class="user-pill" id="welcome-user">Welcome</div>
-          <button class="btn-reset" type="button" onclick="resetEntry()">बदला</button>
-        </div>
-      </div>
-    </header>
+    <!-- ========================================== -->
+    <!-- MAIN PORTAL CONTENT (Unlocked after Entry) -->
+    <!-- ========================================== -->
+    <div id="mainApp" class="min-h-screen flex flex-col">
 
-    <section class="hero">
-      <div class="hero-inner">
-        <div>
-          <span class="badge">CLICK-TO-OPEN MASTER INTELLIGENCE</span>
-          <h2>महाराष्ट्रातील पुढील पिढीच्या गुंतवणूक व पायाभूत सुविधांचा विश्वासार्ह केंद्रबिंदू</h2>
-          <p>कोणत्याही कार्डवर क्लिक करा — उजवीकडे त्वरित सविस्तर माहिती, सद्यस्थिती, कनेक्टिव्हिटी आणि थेट चौकशीचा पर्याय उघडेल.</p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-box"><strong>Mumbai 3.0</strong><span>MMRDA &amp; Surbana Jurong</span></div>
-          <div class="stat-box"><strong>Pen Hub</strong><span>Raigad Growth Centre</span></div>
-          <div class="stat-box"><strong>Panvel</strong><span>TPS &amp; NAINA Zones</span></div>
-          <div class="stat-box"><strong>Mega Links</strong><span>Atal Setu &amp; NMIA</span></div>
-        </div>
-      </div>
-    </section>
+        <!-- 2. STICKY HEADER & NAVIGATION -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Brand Logo -->
+                    <a href="#home" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 rounded-full shrink-0 transition-transform group-hover:scale-105 bg-white shadow-sm overflow-hidden border border-brand-green/20 flex items-center justify-center">
+                            <img src="1000027826.webp" alt="MAHA RASHTRALAND HUB Logo"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/0D3B1E/F27D16?text=MRH';">
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-brand-green text-base sm:text-lg leading-none tracking-tight">
+                                MAHA <span class="text-brand-orange">RASHTRALAND</span>
+                            </div>
+                            <div class="text-[11px] font-display font-bold tracking-[0.25em] text-[#4B5563] mt-0.5">
+                                — HUB —
+                            </div>
+                        </div>
+                    </a>
 
-    <main class="container">
-      <div class="section-head" id="mumbai3">
-        <h3>मुंबई ३.० (Mumbai 3.0)</h3>
-        <span>क्लिक करून पूर्ण तपशील पहा</span>
-      </div>
-      <div class="cards-grid">
-        <article class="info-card" onclick="openTopic('mumbai3-mmrda')">
-          <div>
-            <span class="tag green">नोडल एजन्सी</span>
-            <h4>MMRDA विकास आराखडा</h4>
-            <p>तिसऱ्या मुंबईच्या नियोजन, जमीन धोरण व क्षेत्रीय विकासासाठी MMRDA ची भूमिका.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
+                        <a href="#home" data-i18n="navHome" class="hover:text-brand-orange transition">Home</a>
+                        <a href="#projects" onclick="openProjectModal('mumbai3')" data-i18n="navMumbai" class="hover:text-brand-orange transition">Mumbai 3.0</a>
+                        <a href="#projects" onclick="openProjectModal('pen')" data-i18n="navPen" class="hover:text-brand-orange transition">Pen Growth Centre</a>
+                        <a href="#projects" onclick="openProjectModal('panvel')" data-i18n="navPanvel" class="hover:text-brand-orange transition">Panvel NAINA (TPS)</a>
+                        <a href="#comparison" data-i18n="navCompare" class="hover:text-brand-orange transition">Comparison</a>
+                        <a href="#contact" data-i18n="navContact" class="hover:text-brand-orange transition">Contact</a>
+                    </nav>
 
-        <article class="info-card" onclick="openTopic('mumbai3-surbana')">
-          <div>
-            <span class="tag">मास्टर प्लॅन</span>
-            <h4>Surbana Jurong (सिंगापूर)</h4>
-            <p>सिंगापूरस्थित Surbana Jurong कडून व्हिजन व मास्टर प्लॅनिंग मार्गदर्शनाचा आढावा.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
+                    <!-- Language Switch, User Greeting Badge & Reset Button -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button type="button" onclick="toggleLanguage()" class="lang-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green hover:bg-brand-orange hover:text-white hover:border-brand-orange text-xs font-bold transition">
+                            <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                            <span class="lang-toggle-label">मराठी</span>
+                        </button>
+                        <div id="userGreetingBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-greenSoft border border-brand-green/20 text-brand-green text-xs font-semibold">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-orange"></i>
+                            <span id="headerUserName">Welcome</span>
+                        </div>
+                        <button onclick="resetGate()" title="Change Details / Logout"
+                            class="px-3 py-1.5 rounded-full border border-gray-300 hover:border-brand-orange hover:text-brand-orange text-xs font-semibold text-gray-600 transition flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="btnLogout" class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-        <article class="info-card" onclick="openTopic('mumbai3-hospital')">
-          <div>
-            <span class="tag">अपडेट / व्हेरिफिकेशन</span>
-            <h4>नीता अंबानी हॉस्पिटल माहिती</h4>
-            <p>आरोग्य प्रकल्पाबाबतचे चर्चेतील अपडेट्स व अधिकृत मंजुरी तपासणी मार्गदर्शक.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
-      </div>
+        <!-- 3. HERO SECTION -->
+        <section id="home" class="hero-pattern relative overflow-hidden text-white py-16 sm:py-24">
+            <!-- Decorative Glow -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="section-head" id="growth">
-        <h3>रायगड–पेण ग्रोथ सेंटर</h3>
-        <span>घोषित ग्रोथ हबची माहिती</span>
-      </div>
-      <div class="cards-grid">
-        <article class="info-card" onclick="openTopic('pen-growth')">
-          <div>
-            <span class="tag green">ग्रोथ सेंटर</span>
-            <h4>रायगड–पेण ग्रोथ सेंटर (पूर्ण माहिती)</h4>
-            <p>पेण पट्ट्यातील नियोजित शहरीकरण, लॉजिस्टिक्स संधी, कनेक्टिव्हिटी आणि गुंतवणूक तपासणी.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
-      </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-brand-amber text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span data-i18n="heroBadge">Maharashtra's Trusted Land Investment Hub</span>
+                </span>
+                
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-4xl mx-auto">
+                    <span data-i18n="heroTitle1">Secure Investments in Maharashtra's</span> <span data-i18n="heroTitle2" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber to-brand-orange">Future Growth Hubs</span>
+                </h1>
+                
+                <p data-i18n="heroDesc" class="mt-6 text-base sm:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                    Get accurate, legal, and master-planned project insights for <strong>Mumbai 3.0 (MMRDA & Singapore City Master Plan)</strong>, <strong>Raigad-Pen Growth Centre</strong>, and <strong>Panvel NAINA (TPS)</strong> at a single click.
+                </p>
 
-      <div class="section-head" id="panvel">
-        <h3>पनवेल — TPS प्लॅन आणि NAINA नियोजन</h3>
-        <span>झोनिंग व नियोजन तुलना</span>
-      </div>
-      <div class="cards-grid">
-        <article class="info-card" onclick="openTopic('panvel-tps-naina')">
-          <div>
-            <span class="tag green">नगररचना</span>
-            <h4>TPS प्लॅन vs NAINA Planning</h4>
-            <p>पनवेलमधील टाऊन प्लॅनिंग स्कीम (TPS) आणि NAINA झोनमधील फरक, आरक्षणे व ७/१२ चेकलिस्ट.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
-      </div>
+                <!-- Quick Jump Interactive Buttons -->
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="openProjectModal('mumbai3')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeDark hover:from-brand-amber hover:to-brand-orange text-white font-bold shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                        <span data-i18n="btnExploreMumbai">Explore Mumbai 3.0</span>
+                    </button>
+                    <button onclick="openProjectModal('pen')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-brand-amber"></i>
+                        <span data-i18n="navPen">Pen Growth Centre</span>
+                    </button>
+                    <button onclick="openProjectModal('panvel')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold backdrop-blur-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-amber"></i>
+                        <span data-i18n="navPanvel">Panvel NAINA (TPS)</span>
+                    </button>
+                </div>
 
-      <div class="section-head" id="infra">
-        <h3>प्रकल्प व कनेक्टिव्हिटी (Completed &amp; Upcoming)</h3>
-        <span>रस्ते, विमानतळ, मेट्रो व कॉरिडॉर</span>
-      </div>
-      <div class="cards-grid">
-        <article class="info-card" onclick="openTopic('atal-nmia')">
-          <div>
-            <span class="tag green">प्रमुख प्रकल्प</span>
-            <h4>अटल सेतू व नवी मुंबई आंतरराष्ट्रीय विमानतळ</h4>
-            <p>दक्षिण मुंबई–पनवेल/उरण थेट जोडणी आणि विमानतळामुळे बदलणारे रिअल इस्टेट समीकरण.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
+                <!-- Trust Stats -->
+                <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">323.44</div>
+                        <div data-i18n="stat1" class="text-xs sm:text-sm text-gray-200 mt-1">Sq. Km. Mumbai 3.0 Area</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">MMRDA</div>
+                        <div data-i18n="stat2" class="text-xs sm:text-sm text-gray-200 mt-1">Singapore City Master Plan</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">40%</div>
+                        <div data-i18n="stat3" class="text-xs sm:text-sm text-gray-200 mt-1">NAINA TPS Developed Return</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                        <div class="text-2xl sm:text-3xl font-display font-extrabold text-brand-amber">100%</div>
+                        <div data-i18n="stat4" class="text-xs sm:text-sm text-gray-200 mt-1">Transparent Information</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <article class="info-card" onclick="openTopic('albag-virar-metro')">
-          <div>
-            <span class="tag">कॉरिडॉर व मेट्रो</span>
-            <h4>अलिबाग–विरार कॉरिडॉर व मेट्रो कनेक्टिव्हिटी</h4>
-            <p>मल्टीमॉडल कॉरिडॉरची रचना, लेन/अलाईनमेंट अपडेट्स आणि मेट्रो संलग्नता.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
+        <!-- 4. INTERACTIVE CLICK-TO-OPEN PROJECT HUBS -->
+        <section id="projects" class="py-16 sm:py-20 bg-brand-greenSoft">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span data-i18n="projEyebrow" class="text-brand-orange font-bold text-sm uppercase tracking-wider">Key Growth Centres</span>
+                    <h2 data-i18n="projHeading" class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-green">
+                        Click any project below to view complete details instantly
+                    </h2>
+                    <p data-i18n="projSub" class="mt-3 text-[#4B5563] text-sm sm:text-base">
+                        Explore the master plan, connectivity, and investment benefits for each major development hub.
+                    </p>
+                </div>
 
-        <article class="info-card" onclick="openTopic('jnpt-karjat')">
-          <div>
-            <span class="tag">रोड व लॉजिस्टिक्स</span>
-            <h4>JNPT ते कर्जत रोड / कनेक्टिव्हिटी</h4>
-            <p>बंदर ते अंतर्गत लॉजिस्टिक्स/रेल्वे-रस्ता कॉरिडॉरचा प्रभाव व जमीन तपासणी मुद्दे.</p>
-          </div>
-          <div class="open-hint">माहिती उघडा <span>→</span></div>
-        </article>
-      </div>
-    </main>
-
-    <footer>
-      <strong>MAHA RASHTRALAND HUB</strong> — सर्व माहिती प्राथमिक मार्गदर्शनासाठी आहे; गुंतवणुकीपूर्वी ७/१२, DP/TPS नकाशे व अधिकृत शासकीय आदेश तपासा.
-    </footer>
-  </div>
-
-  <!-- 3. INSTANT SLIDE-OVER DRAWER -->
-  <div id="drawer-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeDrawer()">
-    <aside class="drawer">
-      <div class="drawer-top">
-        <div>
-          <span class="tag green" id="d-tag">तपशील</span>
-          <h3 id="d-title" style="color:var(--green-dark);font-size:1.25rem;"></h3>
-        </div>
-        <button class="close-btn" type="button" onclick="closeDrawer()" aria-label="बंद करा">✕</button>
-      </div>
-      <p id="d-summary" style="color:var(--muted);"></p>
-      <ul id="d-points"></ul>
-      <div class="note-box" id="d-note"></div>
-      <a class="btn-orange" id="d-wa" target="_blank" rel="noopener">WhatsApp वर तज्ज्ञांशी बोला</a>
-    </aside>
-  </div>
-
-  <script>
-    const TOPICS = {
-      "mumbai3-mmrda": {
-        tag: "मुंबई ३.० • MMRDA",
-        title: "MMRDA विकास आराखडा",
-        summary: "मुंबई महानगर प्रदेश विकास प्राधिकरण (MMRDA) च्या माध्यमातून तिसऱ्या मुंबईचा एकात्मिक विकास आराखडा पुढे नेला जात आहे.",
-        points: [
-          "विमानतळ आणि बंदरांच्या आसपास नियोजित शहरीकरण व आर्थिक केंद्रांची उभारणी.",
-          "रस्ते, रेल्वे, मेट्रो आणि लॉजिस्टिक्स हब्सचा एकत्रित विचार.",
-          "जमीन खरेदीपूर्वी गावनिहाय नोटिफिकेशन व आरक्षण स्थिती तपासणे आवश्यक."
-        ],
-        note: "टीप: अधिकृत राजपत्र व MMRDA परिपत्रकांनुसार टप्प्याटप्प्याने बदल होऊ शकतात."
-      },
-      "mumbai3-surbana": {
-        tag: "मास्टर प्लॅन",
-        title: "Surbana Jurong (सिंगापूर)",
-        summary: "शहरी नियोजन व इन्फ्रास्ट्रक्चर सल्लागार म्हणून सिंगापूरस्थित Surbana Jurong कंपनीचे नाव मुंबई ३.० च्या मास्टर प्लॅनिंग संदर्भात चर्चेत आहे.",
-        points: [
-          "आंतरराष्ट्रीय दर्जाचे टाऊन प्लॅनिंग, झोनिंग व मोबिलिटी फ्रेमवर्क.",
-          "हरित पट्टे, सार्वजनिक वाहतूक आणि कमर्शियल झोनचे संतुलन."
-        ],
-        note: "टीप: अंतिम DPR व अंमलबजावणीचे टप्पे अधिकृत करारानु
+                <!-- 3-Card Interactive Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- CARD 1: Mumbai 3.0 -->
+                    <div onclick="openProjectModal('mumbai3')" class="group cursor-pointer bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-200 hover:border-brand-ora
