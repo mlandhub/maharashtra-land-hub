@@ -1,34 +1,528 @@
-```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#062d38">
-<meta name="description" content="महाराष्ट्र लँड हब – उरण, पेण, पनवेल आणि रायगड परिसरातील जमीन, प्लॉट, विकास प्रकल्प आणि पेण ग्रोथ सेंटरविषयी माहिती व मार्गदर्शन.">
-<title>महाराष्ट्र लँड हब | जमीन • गुंतवणूक • संधी</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#062d38;--navy2:#0a3e49;--gold:#f5c64d;--gold2:#d99c19;--cream:#fff7e8;--ink:#102e38;--muted:#62747a;--white:#fff;--line:#e7dfce;--shadow:0 12px 30px rgba(4,37,46,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font-family:"Noto Sans Devanagari","DM Sans",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select,textarea{font:inherit}.container{width:min(1180px,92%);margin:auto}.topbar{background:#032630;color:#fff;font-size:12px}.topbar .container{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 0}.top-info{display:flex;gap:18px;flex-wrap:wrap}.tagline{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.98);box-shadow:0 4px 18px rgba(0,0,0,.08);backdrop-filter:blur(12px)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;line-height:1.05;font-size:17px;letter-spacing:.2px}.brand img{width:64px;height:56px;object-fit:contain}.brand small{display:block;color:#b17a08;font-size:10px;letter-spacing:1.4px;margin-top:5px}.nav-links{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:800}.nav-links a:hover{color:#b17a08}.nav-actions{display:flex;align-items:center;gap:9px}.lang,.menu-toggle{border:1px solid #d9dfe0;background:#fff;color:var(--navy);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.menu-toggle{display:none;border-radius:9px;background:var(--navy);color:#fff}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 21px;background:linear-gradient(135deg,#ffe18a,#e7a91e);color:#172a2e;font-weight:900;box-shadow:0 5px 14px rgba(190,133,15,.25);cursor:pointer}.btn:hover,.nav-cta:hover{transform:translateY(-2px)}
-.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}.hero-inner{min-height:445px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;position:relative}.hero-copy{padding:48px 0;position:relative;z-index:2}.eyebrow{font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:900}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin:12px 0 15px;letter-spacing:-1px}.hero h1 span{display:block;color:var(--gold)}.hero-rule{color:#f7d77e;font-weight:900;letter-spacing:.5px;font-size:12px}.hero p{font-size:clamp(17px,2vw,23px);line-height:1.4;margin:18px 0}.hero p strong{color:var(--gold)}.hero-location{font-weight:900;letter-spacing:.7px;margin:0 0 22px}.hero-image{height:445px;position:relative;margin-right:calc((100vw - min(1180px,92vw))/ -2);overflow:hidden}.hero-image img{width:100%;height:100%;object-fit:cover}.hero-image:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy),rgba(6,45,56,.08) 48%,transparent);z-index:1}.highlights{background:var(--cream);border-bottom:1px solid #f0dfbd}.highlight-grid{display:grid;grid-template-columns:repeat(5,1fr);padding:18px 0}.highlight{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;padding:5px 10px;border-right:1px solid #d9b45a;font-size:12px;font-weight:900}.highlight:last-child{border:0}.highlight b{font-size:24px;color:var(--navy)}section{scroll-margin-top:90px}.section{padding:58px 0}.section-title{text-align:center;margin:0 0 28px;font-size:clamp(25px,3vw,35px);color:var(--navy)}.section-title:after{content:"";display:block;width:66px;height:4px;background:var(--gold);margin:12px auto 0;border-radius:5px}.section-intro{max-width:820px;margin:-12px auto 28px;text-align:center;color:var(--muted)}
-.property-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.property-card{border-radius:15px;overflow:hidden;box-shadow:var(--shadow);background:#fff;transition:.25s}.property-card:hover{transform:translateY(-4px)}.property-card img{height:155px;width:100%;object-fit:cover}.property-card a{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:13px;font-weight:900;font-size:13px}.property-card a span:last-child{background:var(--gold);color:var(--navy);width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none}
-.growth{background:var(--navy);color:#fff;overflow:hidden}.growth-inner{display:grid;grid-template-columns:.72fr 1.28fr;min-height:340px;align-items:center}.growth-copy{padding:40px 35px 40px 0}.growth h2{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}.growth h2 span{color:var(--gold)}.growth p{font-size:16px;font-weight:700}.checks{list-style:none;padding:0;margin:18px 0 24px}.checks li{margin:8px 0}.checks li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;margin-right:10px}.growth-image{height:340px}.growth-image img{height:100%;width:100%;object-fit:cover;border-radius:150px 0 0 150px;border-left:8px solid var(--gold)}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.info-card{border:1px solid var(--line);border-radius:13px;padding:22px;background:#fff;box-shadow:0 6px 20px rgba(4,37,46,.06)}.info-card .icon{font-size:28px}.info-card h3{color:var(--navy);font-size:19px;margin:7px 0}.info-card p{font-size:13px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat{background:var(--cream);border:1px solid #f0dfbd;border-radius:12px;padding:17px 10px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--navy);line-height:1.25}.stat span{font-size:12px;color:#596b70;font-weight:800}.note{padding:15px 18px;border-left:4px solid var(--gold2);background:#fff8e9;color:#5c6262;font-size:12px;margin-top:18px;border-radius:0 8px 8px 0}
-.area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.area-card{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#fff}.area-card img{width:100%;height:180px;object-fit:cover}.area-card div{padding:18px}.area-card h3{margin:0 0 7px;color:var(--navy);font-size:22px}.area-card p{margin:0;color:var(--muted);font-size:13px}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.why h2{font-size:32px;color:var(--navy);margin:0 0 20px}.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.benefit{background:var(--cream);border:1px solid #f0dfbd;border-radius:13px;padding:17px 9px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.06);font-size:12px;font-weight:900}.benefit b{display:block;font-size:27px;margin-bottom:9px;color:var(--navy)}.quote{background:var(--navy);color:#fff;border-radius:18px;padding:27px;border-left:5px solid var(--gold)}.quote blockquote{font-family:"Playfair Display",serif;font-size:22px;line-height:1.4;margin:0 0 12px;color:var(--gold)}.quote p{margin:0;color:#e1e8e9;font-weight:600;font-size:14px}
-.check-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.check-card{background:var(--cream);padding:18px;border-radius:10px;border-top:4px solid var(--gold)}.check-card strong{display:block;color:var(--navy);font-size:15px}.check-card p{margin:7px 0 0;color:var(--muted);font-size:12px}.register-section{background:#f8f2e7;padding:55px 0}.register-wrap{display:grid;grid-template-columns:1fr .8fr;gap:35px;align-items:center}.register-copy h2{font-size:34px;color:var(--navy);margin:0 0 12px}.register-copy p{font-size:15px;line-height:1.8;color:#52676d}.form-card{background:#fff;border-radius:18px;padding:25px;box-shadow:var(--shadow);border-top:6px solid var(--gold)}.form-card h3{margin:0 0 18px;color:var(--navy)}.form-card input,.form-card select,.form-card textarea{width:100%;padding:12px 14px;margin:0 0 12px;border:1px solid #d6dfe0;border-radius:9px;font:inherit;background:#fff}.form-card textarea{min-height:80px}.consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#5e6b70;margin:3px 0 16px}.consent input{width:auto;margin:3px 0}.form-card button{width:100%}.footer{background:#032630;color:#fff;padding:35px 0 0}.footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.3fr .7fr;gap:25px;align-items:center;padding-bottom:28px}.footer .brand{color:#fff}.footer .brand small{color:var(--gold)}.footer-slogan{font-family:"Playfair Display",serif;color:var(--gold);font-style:italic;font-weight:700;font-size:18px}.footer p{font-size:12px;line-height:1.8;color:#e1e8e9}.socials{display:flex;gap:10px}.socials a{width:31px;height:31px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:12px;font-weight:900}.copyright{text-align:center;background:var(--gold);color:#172d33;padding:13px;font-size:11px;font-weight:800}.disclaimer{background:#05232c;color:#d8e1e2;font-size:11px;line-height:1.7;padding:16px 0;border-top:1px solid #ffffff20}.notice{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#062d38;color:#fff;padding:12px 18px;border-radius:10px;z-index:50;box-shadow:var(--shadow);font-size:13px}.wa{position:fixed;right:17px;bottom:17px;width:54px;height:54px;border-radius:50%;background:#20a85a;color:white;display:grid;place-items:center;font-size:24px;z-index:25;box-shadow:0 6px 20px #0004}
-@media(max-width:950px){.nav-links{gap:10px;font-size:12px}.hero-inner{grid-template-columns:1fr 1fr}.property-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:repeat(2,1fr)}.check-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.topbar .container{justify-content:center;text-align:center}.top-info{justify-content:center;gap:7px 12px;font-size:10px}.tagline{display:none}.nav{min-height:66px}.brand{font-size:14px}.brand img{width:48px;height:45px}.menu-toggle{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;padding:12px 5% 18px;box-shadow:0 10px 15px rgba(0,0,0,.1);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 5px;border-bottom:1px solid #edf0ef}.hero-inner{display:flex;flex-direction:column;align-items:stretch;min-height:0}.hero-copy{padding:35px 0 25px}.hero h1{font-size:clamp(36px,10vw,51px)}.hero-image{height:220px;margin:0 -4.35vw}.hero-image:before{background:linear-gradient(0deg,rgba(6,45,56,.15),transparent)}.highlight-grid{grid-template-columns:repeat(2,1fr);padding:8px 0}.highlight{font-size:10px;padding:11px 4px;border-right:0;border-bottom:1px solid #e6d5b2}.highlight:nth-child(odd){border-right:1px solid #d9b45a}.highlight:last-child{grid-column:1/-1;border-bottom:0}.section{padding:42px 0}.property-grid{gap:11px}.property-card img{height:115px}.property-card a{font-size:11px;padding:10px 8px}.property-card a span:last-child{width:22px;height:22px}.growth-inner{grid-template-columns:1fr}.growth-copy{padding:32px 0 24px}.growth-image{height:220px;margin:0 -4.35vw}.growth-image img{border-radius:80px 0 0 0;border-left:6px solid var(--gold)}.info-grid,.area-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr;gap:22px}.why h2{font-size:27px}.benefit{padding:13px 6px;font-size:11px}.quote{padding:21px}.quote blockquote{font-size:19px}.register-wrap{grid-template-columns:1fr;gap:20px}.register-copy h2{font-size:28px}.form-card{padding:20px}.footer-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-grid>div:nth-child(3){grid-column:1/-1}.footer-slogan{font-size:15px}.copyright{line-height:1.7;padding:12px 5%}}
-@media(max-width:380px){.property-grid{grid-template-columns:1fr}.property-card img{height:155px}.footer-grid{grid-template-columns:1fr}.footer-grid>div:nth-child(3){grid-column:auto}.top-info span{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAHA RASHTRALAND HUB | Master Land & Infrastructure Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #0E3B20;
+      --green-mid: #1B5E32;
+      --orange: #F27D00;
+      --orange-soft: #FFF3E6;
+      --bg: #F6F8F5;
+      --card: #FFFFFF;
+      --ink: #122117;
+      --muted: #526358;
+      --border: #DCE5DF;
+      --shadow: 0 12px 32px rgba(14, 59, 32, 0.08);
+      --shadow-lg: 0 24px 60px rgba(14, 59, 32, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Entry Gate Overlay */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, rgba(14, 59, 32, 0.94), rgba(27, 94, 50, 0.92)),
+                  radial-gradient(circle at 80% 20%, rgba(242, 125, 0, 0.35), transparent 55%);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border-top: 6px solid var(--orange);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid var(--green-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.82rem; color: var(--orange); font-weight: 700; }
+
+    .gate-card h1 { font-size: 1.35rem; color: var(--green-dark); margin-bottom: 6px; }
+    .gate-card p.lead { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--green-dark); }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242, 125, 0, 0.14); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(14, 59, 32, 0.25); }
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Main Portal */
+    #portal { display: none; min-height: 100vh; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 59, 32, 0.97);
+      color: #fff;
+      border-bottom: 3px solid var(--orange);
+      padding: 12px 24px;
+    }
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #EAF3EC;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: 0.2s;
+    }
+    .nav-links a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .user-pill {
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(242,125,0,0.6);
+    }
+
+    .hero {
+      background: linear-gradient(120deg, var(--green-dark) 0%, var(--green-mid) 65%, #266E3E 100%);
+      color: #fff;
+      padding: 46px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; }
+    .badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.25; margin-bottom: 12px; }
+    .hero p { color: #E2EFE6; font-size: 1rem; max-width: 650px; }
+    .hero-stats {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat-box { background: rgba(14,59,32,0.55); padding: 14px; border-radius: 12px; }
+    .stat-box strong { display: block; font-size: 1.15rem; color: #FFB259; }
+    .stat-box span { font-size: 0.8rem; color: #DCECE1; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 36px 24px 64px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 28px 0 16px; flex-wrap: wrap; }
+    .section-head h3 { font-size: 1.35rem; color: var(--green-dark); border-left: 5px solid var(--orange); padding-left: 12px; }
+    .section-head span { font-size: 0.86rem; color: var(--muted); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .info-card:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: var(--shadow-lg); }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #B85A00;
+      margin-bottom: 8px;
+    }
+    .tag.green { background: #E7F4EC; color: var(--green-dark); }
+    .info-card h4 { font-size: 1.12rem; color: var(--green-dark); margin-bottom: 6px; }
+    .info-card p { font-size: 0.9rem; color: var(--muted); }
+    .open-hint { font-size: 0.84rem; font-weight: 700; color: var(--orange); display: flex; align-items: center; justify-content: space-between; }
+
+    /* Slide-over Drawer */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 24, 15, 0.55);
+      z-index: 900;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: #fff;
+      padding: 28px;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .close-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--bg); font-size: 1.2rem; cursor: pointer; font-weight: 700;
+    }
+    .drawer ul { padding-left: 18px; display: grid; gap: 8px; color: var(--ink); font-size: 0.94rem; }
+    .note-box {
+      background: #FFF9EE;
+      border-left: 4px solid var(--orange);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: #5E3A08;
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #DCECE1;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      border-top: 4px solid var(--orange);
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="topbar"><div class="container"><div class="top-info"><a href="tel:+919082605462">☎ +91 90826 05462</a><span>|</span><a href="mailto:mlandhub@gmail.com">✉ mlandhub@gmail.com</a><span>|</span><span>📍 उरण – पेण – पनवेल – रायगड</span></div><div class="tagline">Your Land. Our Guidance.</div></div></div>
-<header><div class="container nav"><a class="brand" href="#home" aria-label="Maharashtra Land Hub मुख्यपृष्ठ"><img src="logo.png" alt="महाराष्ट्र लँड हब लोगो"><span>MAHARASHTRA<small>LAND HUB</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा" aria-expanded="false">☰</button><nav class="nav-links" id="navLinks" aria-label="मुख्य मेनू"><a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">मुख्यपृष्ठ</a><a href="#about" data-en="About Us" data-mr="आमच्याबद्दल">आमच्याबद्दल</a><a href="#properties" data-en="Properties" data-mr="जमिनीचे प्रकार">जमिनीचे प्रकार</a><a href="#growth" data-en="Growth Zone" data-mr="विकास क्षेत्र">विकास क्षेत्र</a><a href="#pen" data-en="Pen Growth Centre" data-mr="पेण ग्रोथ सेंटर">पेण ग्रोथ सेंटर</a><a href="#projects" data-en="Projects" data-mr="प्रकल्प">प्रकल्प</a><a href="#guide" data-en="Buyer Guide" data-mr="खरेदी मार्गदर्शक">खरेदी मार्गदर्शक</a><a href="#contact" data-en="Contact" data-mr="संपर्क">संपर्क</a></nav><div class="nav-actions"><button class="lang" id="langBtn" type="button">English</button><a class="nav-cta" href="#register" data-en="Register →" data-mr="नोंदणी करा →">नोंदणी करा →</a></div></div></header>
-<main>
-<section class="hero" id="home"><div class="container hero-inner"><div class="hero-copy"><div class="eyebrow" data-en="LAND • INVESTMENT • OPPORTUNITIES" data-mr="जमीन • गुंतवणूक • संधी">जमीन • गुंतवणूक • संधी</div><h1>MAHARASHTRA <span>LAND HUB</span></h1><div class="hero-rule">━━━━━━  LAND • INVESTMENT • OPPORTUNITIES  ━━━━━━</div><p data-en="Discover Land. Explore Growth." data-mr="जमीन जाणून घ्या. विकासाच्या संधी शोधा.">जमीन जाणून घ्या. विकासाच्या संधी शोधा.</p><p><strong data-en="Build Your Future." data-mr="तुमचे भविष्य घडवा.">तुमचे भविष्य घडवा.</strong></p><div class="hero-location">📍 URAN | PEN | PANVEL | RAIGAD</div><a class="btn" href="#properties" data-en="Explore Properties →" data-mr="जमिनीचे पर्याय पाहा →">जमिनीचे पर्याय पाहा →</a></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85" alt="मुंबई महानगर प्रदेशातील आधुनिक शहर व किनारपट्टीचे दृश्य"></div></div></section>
-<div class="highlights"><div class="container highlight-grid"><div class="highlight"><b>↗</b><span data-en="Mumbai 3.0 Growth Zone" data-mr="मुंबई 3.0 विकास क्षेत्र">मुंबई 3.0 विकास क्षेत्र</span></div><div class="highlight"><b>⌁</b><span data-en="Atal Setu Connectivity" data-mr="अटल सेतू जोडणी">अटल सेतू जोडणी</span></div><div class="highlight"><b>⚓</b><span data-en="JNPA Port Advantage" data-mr="JNPA बंदर सुविधा">JNPA बंदर सुविधा</span></div><div class="highlight"><b>✈</b><span data-en="Navi Mumbai International Airport" data-mr="नवी मुंबई आंतरराष्ट्रीय विमानतळ">नवी मुंबई आंतरराष्ट्रीय विमानतळ</span></div><div class="highlight"><b>▥</b><span data-en="Regional Development" data-mr="प्रादेशिक विकास">प्रादेशिक विकास</span></div></div></div>
-<section class="section" id="about"><div class="container"><h2 class="section-title" data-en="About Maharashtra Land Hub" data-mr="महाराष्ट्र लँड हबबद्दल">महाराष्ट्र लँड हबबद्दल</h2><p class="section-intro" data-en="Maharashtra Land Hub shares information about land and plot opportunities across Uran, Pen, Panvel and the Raigad region. Our focus is to help buyers and landowners understand locations, development context and the checks to make before taking a property decision." data-mr="महाराष्ट्र लँड हबच्या माध्यमातून उरण, पेण, पनवेल आणि रायगड परिसरातील जमीन व प्लॉटच्या संधींबाबत माहिती दिली जाते. ठिकाणांची माहिती, विकास प्रकल्पांचा संदर्भ आणि मालमत्तेचा निर्णय घेण्यापूर्वी आवश्यक पडताळणी समजून घेण्यासाठी खरेदीदार व जमीनमालकांना मार्गदर्शन करणे हा आमचा उद्देश आहे.">महाराष्ट्र लँड हबच्या माध्यमातून उरण, पेण, पनवेल आणि रायगड परिसरातील जमीन व प्लॉटच्या संधींबाबत माहिती दिली जाते. ठिकाणांची माहिती, विकास प्रकल्पांचा संदर्भ आणि मालमत्तेचा निर्णय घेण्यापूर्वी आवश्यक पडताळणी समजून घेण्यासाठी खरेदीदार व जमीनमालकांना मार्गदर्शन करणे हा आमचा उद्देश आहे.</p></div></section>
-<section class="section" id="properties" style="background:#fffdf8"><div class="container"><h2 class="section-title" data-en="Our Property Categories" data-mr="जमिनीचे प्रकार">जमिनीचे प्रकार</h2><p class="section-intro" data-en="Explore the type of property you are interested in. Actual availability, permissions, land use and title must be checked for each individual property." data-mr="तुमच्या आवडीच्या मालमत्तेचा प्रकार निवडा. प्रत्येक मालमत्तेची उपलब्धता, परवानग्या, जमीन वापर आणि मालकी हक्क स्वतंत्रपणे तपासणे आवश्यक आहे.">तुमच्या आवडीच्या मालमत्तेचा प्रकार निवडा. प्रत्येक मालमत्तेची उपलब्धता, परवानग्या, जमीन वापर आणि मालकी हक्क स्वतंत्रपणे तपासणे आवश्यक आहे.</p><div class="property-grid"><article class="property-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="मोकळी हिरवी जमीन"><a href="#register"><span>⌂ &nbsp; निवासी प्लॉट</span><span>➜</span></a></article><article class="property-card"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="व्यावसायिक इमारती"><a href="#register"><span>▦ &nbsp; व्यावसायिक जमीन</span><span>➜</span></a></article><article class="property-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="शेतीची जमीन"><a href="#register"><span>❧ &nbsp; कृषी जमीन</span><span>➜</span></a></article><article class="property-card"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="किनारपट्टीचा परिसर"><a href="#register"><span>⌖ &nbsp; गुंतवणूक प्लॉट</span><span>➜</span></a></article></div></div></section>
-<section class="growth" id="growth"><div class="container growth-inner"><div class="growth-copy"><div class="eyebrow" data-en="THE NEXT GROWTH DESTINATION" data-mr="विकासाच्या नव्या संधी">विकासाच्या नव्या संधी</div><h2>Mumbai 3.0<br><span data-en="Growth Zone" data-mr="विकास क्षेत्र">विकास क्षेत्र</span></h2><p data-en="A regional development vision around the Uran – Pen – Raigad belt." data-mr="उरण – पेण – रायगड पट्ट्यातील प्रादेशिक विकास संकल्पना.">उरण – पेण – रायगड पट्ट्यातील प्रादेशिक विकास संकल्पना.</p><ul class="checks"><li data-en="Regional connectivity and infrastructure" data-mr="प्रादेशिक वाहतूक जोडणी व पायाभूत सुविधा">प्रादेशिक वाहतूक जोडणी व पायाभूत सुविधा</li><li data-en="Planned growth areas and urban development" data-mr="नियोजित विकास क्षेत्रे व शहरी विकास">नियोजित विकास क्षेत्रे व शहरी विकास</li><li data-en="Understand local planning before buying" data-mr="खरेदीपूर्वी स्थानिक नियोजन समजून घ्या">खरेदीपूर्वी स्थानिक नियोजन समजून घ्या</li></ul><a class="btn" href="#projects" data-en="Explore Projects →" data-mr="प्रकल्पांची माहिती →">प्रकल्पांची माहिती →</a></div><div class="growth-image"><img src="https://images.unsplash.com/photo-1473448912268
+
+  <!-- 1. ENTRY GATE MODAL -->
+  <section id="entry-gate" aria-label="Entry Form">
+    <div class="gate-card">
+      <div class="brand-row">
+        <div class="logo-box">
+          <img src="logo.png" alt="MAHA RASHTRALAND HUB Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-weight:800;color:#0E3B20;font-size:0.75rem\'>MRH</span>';" />
+        </div>
+        <div>
+          <div class="brand-title">MAHA RASHTRALAND HUB</div>
+          <div class="brand-sub">LAND • GROWTH CENTRES • CONNECTIVITY</div>
+        </div>
+      </div>
+
+      <h1>मास्टर पोर्टलमध्ये प्रवेश करा</h1>
+      <p class="lead">मुंबई ३.०, रायगड–पेण ग्रोथ सेंटर, पनवेल TPS/NAINA आणि महाप्रकल्पांची सविस्तर माहिती पाहण्यासाठी तुमचे तपशील भरा.</p>
+
+      <form id="gate-form">
+        <div class="field">
+          <label for="cust-name">पूर्ण नाव *</label>
+          <input id="cust-name" type="text" required placeholder="उदा. राजेश देशमुख" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cust-phone">मोबाईल / WhatsApp *</label>
+            <input id="cust-phone" type="tel" required placeholder="98XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="cust-budget">अंदाजे बजेट</label>
+            <select id="cust-budget">
+              <option value="₹25L - ₹60L">₹25L – ₹60L</option>
+              <option value="₹60L - ₹1.5Cr">₹60L – ₹1.5Cr</option>
+              <option value="₹1.5Cr+">₹1.5Cr+</option>
+              <option value="फक्त माहिती / संशोधन">फक्त माहिती / संशोधन</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cust-interest">कोणत्या विभागात रस आहे?</label>
+          <select id="cust-interest">
+            <option value="मुंबई ३.० (Mumbai 3.0)">मुंबई ३.० (Mumbai 3.0)</option>
+            <option value="रायगड–पेण ग्रोथ सेंटर">रायगड–पेण ग्रोथ सेंटर</option>
+            <option value="पनवेल TPS आणि NAINA">पनवेल TPS आणि NAINA</option>
+            <option value="प्रकल्प व कनेक्टिव्हिटी">प्रकल्प व कनेक्टिव्हिटी</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit">Unlock Full Master Intelligence →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. MAIN PORTAL -->
+  <div id="portal">
+    <header>
+      <div class="nav-wrap">
+        <div class="brand-row" style="margin:0;">
+          <div class="logo-box" style="width:46px;height:46px;border-color:#F27D00;">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-weight:800;color:#0E3B20;font-size:0.7rem\'>MRH</span>';" />
+          </div>
+          <div>
+            <div class="brand-title" style="color:#fff;font-size:1rem;">MAHA RASHTRALAND HUB</div>
+            <div class="brand-sub" style="font-size:0.72rem;">MMRDA • NAINA • INFRA BRIEF</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#mumbai3">मुंबई ३.०</a>
+          <a href="#growth">पेण ग्रोथ सेंटर</a>
+          <a href="#panvel">पनवेल TPS/NAINA</a>
+          <a href="#infra">प्रकल्प व कॉरिडॉर</a>
+        </nav>
+        <div class="user-pill" id="welcome-user">Welcome</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">CLICK-TO-OPEN MASTER INTELLIGENCE</span>
+          <h2>महाराष्ट्रातील पुढील पिढीच्या गुंतवणूक व पायाभूत सुविधांचा विश्वासार्ह केंद्रबिंदू</h2>
+          <p>कोणत्याही कार्डवर क्लिक करा — उजवीकडे त्वरित सविस्तर माहिती, सद्यस्थिती, कनेक्टिव्हिटी आणि थेट चौकशीचा पर्याय उघडेल.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>Mumbai 3.0</strong><span>MMRDA & Surbana Jurong</span></div>
+          <div class="stat-box"><strong>Pen Hub</strong><span>Raigad Growth Centre</span></div>
+          <div class="stat-box"><strong>Panvel</strong><span>TPS & NAINA Zones</span></div>
+          <div class="stat-box"><strong>Mega Links</strong><span>Atal Setu & NMIA</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- मुंबई ३.० -->
+      <div class="section-head" id="mumbai3">
+        <h3>मुंबई ३.० (Mumbai 3.0)</h3>
+        <span>क्लिक करून पूर्ण तपशील पहा</span>
+      </div>
+      <div class="cards-grid">
+        <article class="info-card" data-topic="mumbai3-mmrda">
+          <div>
+            <span class="tag green">नोडल एजन्सी</span>
+            <h4>MMRDA विकास आराखडा</h4>
+            <p>तिसऱ्या मुंबईच्या नियोजन, जमीन धोरण व क्षेत्रीय विकासासाठी MMRDA ची भूमिका.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+
+        <article class="info-card" data-topic="mumbai3-surbana">
+          <div>
+            <span class="tag">मास्टर प्लॅन</span>
+            <h4>Surbana Jurong (सिंगापूर)</h4>
+            <p>सिंगापूरस्थित Surbana Jurong कडून व्हिजन व मास्टर प्लॅनिंग मार्गदर्शनाचा आढावा.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+
+        <article class="info-card" data-topic="mumbai3-hospital">
+          <div>
+            <span class="tag">अपडेट / व्हेरिफिकेशन</span>
+            <h4>नीता अंबानी हॉस्पिटल माहिती</h4>
+            <p>आरोग्य प्रकल्पाबाबतचे चर्चेतील अपडेट्स व अधिकृत मंजुरी तपासणी मार्गदर्शक.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+      </div>
+
+      <!-- रायगड–पेण ग्रोथ सेंटर -->
+      <div class="section-head" id="growth">
+        <h3>रायगड–पेण ग्रोथ सेंटर</h3>
+        <span>घोषित ग्रोथ हबची माहिती</span>
+      </div>
+      <div class="cards-grid">
+        <article class="info-card" data-topic="pen-growth">
+          <div>
+            <span class="tag green">ग्रोथ सेंटर</span>
+            <h4>रायगड–पेण ग्रोथ सेंटर (पूर्ण माहिती)</h4>
+            <p>पेण पट्ट्यातील नियोजित शहरीकरण, लॉजिस्टिक्स संधी, कनेक्टिव्हिटी आणि गुंतवणूक तपासणी.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+      </div>
+
+      <!-- पनवेल TPS व NAINA -->
+      <div class="section-head" id="panvel">
+        <h3>पनवेल — TPS प्लॅन आणि NAINA नियोजन</h3>
+        <span>झोनिंग व नियोजन तुलना</span>
+      </div>
+      <div class="cards-grid">
+        <article class="info-card" data-topic="panvel-tps-naina">
+          <div>
+            <span class="tag green">नगररचना</span>
+            <h4>TPS प्लॅन vs NAINA Planning</h4>
+            <p>पनवेलमधील टाऊन प्लॅनिंग स्कीम (TPS) आणि NAINA झोनमधील फरक, आरक्षणे व ७/१२ चेकलिस्ट.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+      </div>
+
+      <!-- प्रकल्प व कनेक्टिव्हिटी -->
+      <div class="section-head" id="infra">
+        <h3>प्रकल्प व कनेक्टिव्हिटी (Completed & Upcoming)</h3>
+        <span>रस्ते, विमानतळ, मेट्रो व कॉरिडॉर</span>
+      </div>
+      <div class="cards-grid">
+        <article class="info-card" data-topic="atal-nmia">
+          <div>
+            <span class="tag green">प्रमुख प्रकल्प</span>
+            <h4>अटल सेतू व नवी मुंबई आंतरराष्ट्रीय विमानतळ</h4>
+            <p>दक्षिण मुंबई–पनवेल/उरण थेट जोडणी आणि विमानतळामुळे बदलणारे रिअल इस्टेट समीकरण.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+
+        <article class="info-card" data-topic="albag-virar-metro">
+          <div>
+            <span class="tag">कॉरिडॉर व मेट्रो</span>
+            <h4>अलिबाग–विरार कॉरिडॉर व मेट्रो कनेक्टिव्हिटी</h4>
+            <p>मल्टीमॉडल कॉरिडॉरची रचना, लेन/अलाईनमेंट अपडेट्स आणि मेट्रो संलग्नता.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+
+        <article class="info-card" data-topic="jnpt-karjat">
+          <div>
+            <span class="tag">रोड व लॉजिस्टिक्स</span>
+            <h4>JNPT ते कर्जत रोड / कनेक्टिव्हिटी</h4>
+            <p>बंदर ते अंतर्गत लॉजिस्टिक्स/रेल्वे-रस्ता कॉरिडॉरचा प्रभाव व जमीन तपासणी मुद्दे.</p>
+          </div>
+          <div class="open-hint">माहिती उघडा <span>→</span></div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <strong>MAHA RASHTRALAND HUB</strong> — सर्व माहिती प्राथमिक मार्गदर्शनासाठी आहे; गुंतवणुकीपूर्वी ७/१२, DP/TPS नकाशे व अधिकृत शासकीय आदेश तपासा.
+    </footer>
+  </div>
+
+  <!-- 3. INSTANT SLIDE-OVER DRAWER -->
+  <div id="drawer-backdrop" role="dialog" aria-modal="true">
+    <aside class="drawer">
+      <div class="drawer-top">
+        <div>
+          <span class="tag green" id="d-tag">तपशील</span>
+          <h3 id="d-title" style="color:var(--green-dark);font-size:1.25rem;"></h3>
+        </div>
+        <button class="close-btn" id="close-drawer" aria-label="बंद करा">✕</button>
+      </div>
+      <p id="d-summary" style="color:var(--muted);"></p>
+      <ul id="d-points"></ul>
+      <div class="note-box" id="d-note"></div>
+      <a class="btn-orange" id="d-wa" target="_blank" rel="noopener">WhatsApp वर तज्ज्ञांशी बोला</a>
+    </aside>
+  </div>
+
+  <script>
+    const TOPICS = {
+      "mumbai3-mmrda": {
+        tag: "मुंबई ३.० • MMRDA",
+        title: "MMRDA विकास आराखडा",
+        summary: "मुंबई महानगर प्रदेश विकास प्राधिकरण (MMRDA) च्या माध्यमातून तिसऱ्या मुंबईचा एकात्मिक विकास आराखडा पुढे नेला जात आहे.",
+        points: [
+          "विमानतळ आणि बंदरांच्या आसपास नियोजित शहरीकरण व आर्थिक केंद्रांची उभारणी.",
+          "रस्ते, रेल्वे, मेट्रो आणि लॉजिस्टिक्स हब्सचा एकत्रित विचार.",
+          "जमीन खरेदीपूर्वी गावनिहाय नोटिफिकेशन व आरक्षण स्थिती तपासणे आवश्यक."
+        ],
+        note: "टीप: अधिकृत राजपत्र व MMRDA परिपत्रकांनुसार टप्प्याटप्प्याने बदल होऊ शकतात."
+      },
+      "mumbai3-surbana": {
+        tag: "मास्टर प्लॅन",
+        title: "Surbana Jurong (सिंगापूर)",
+        summary: "शहरी नियोजन व इन्फ्रास्ट्रक्चर सल्लागार म्हणून सिंगापूरस्थित Surbana Jurong कंपनीचे नाव मुंबई ३.० च्या मास्टर प्लॅनिंग संदर्भात चर्चेत आहे.",
+        points: [
+          "आंतरराष्ट्रीय दर्जाचे टाऊन प्लॅनिंग, झोनिंग व मोबिलिटी फ्रेमवर्क.",
+          "हरित पट्टे, सार्वजनिक वाहतूक आणि कमर्शियल झोनचे संतुलन."
+        ],
+        note: "टीप: अंतिम DPR व अंमलबजावणीचे टप्पे अधिकृत करारानुसार तपासा."
+      },
+      "mumbai3-hospital": {
+        tag: "व्हेरिफिकेशन आवश्यक",
+        title: "नीता अंबानी हॉस्पिटल माहिती",
+        summary: "मुंबई ३.० / नवी मुंबई पट्ट्यातील जागतिक दर्जाच्या आरोग्य सुविधेबाबतची माहिती ग्राहकाला पारदर्शकपणे देणे आवश्यक आहे.",
+        points: [
+          "प्रकल्पाची जागा, जमीन वाटप आणि मंजुरीचे अधिकृत दस्तऐवज ग्राहकासमोर स्पष्ट ठेवा.",
+          "केवळ मौखिक दाव्यांवर
