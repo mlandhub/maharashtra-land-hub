@@ -1,20 +1,17 @@
 
-document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub JavaScript Working');
+document.addEventListener('DOMContentLoaded', () => {
+
   const gate = document.getElementById('registerGate');
   const gateForm = document.getElementById('registerForm');
   const contactForm = document.getElementById('contactForm');
 
-  // Registration status
-  if (sessionStorage.getItem('mhl_registered') === 'yes') {
-    localStorage.setItem('mhl_registered', 'yes');
-  }
-
+  // Registration popup
   function closeRegistration() {
-    if (gate) gate.style.display = 'none';
+    if (gate) gate.classList.add('hidden');
   }
 
   function openRegistration() {
-    if (gate) gate.style.display = 'flex';
+    if (gate) gate.classList.remove('hidden');
   }
 
   if (localStorage.getItem('mhl_registered') === 'yes') {
@@ -30,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
 
   // WhatsApp function
   function sendToWhatsApp(data, subject) {
+
     const message = [
       'Maharashtra Land Hub',
       'Enquiry: ' + subject,
@@ -47,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
   }
 
   // Registration form
-  gateForm?.addEventListener('submit', e => {
+  gateForm?.addEventListener('submit', function(e) {
     e.preventDefault();
 
     if (!gateForm.reportValidity()) return;
@@ -57,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
     );
 
     localStorage.setItem('mhl_registered', 'yes');
-    sessionStorage.setItem('mhl_registered', 'yes');
 
     closeRegistration();
 
@@ -65,11 +62,11 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
       behavior: 'smooth'
     });
 
-    sendToWhatsApp(data, 'Website registration');
+    sendToWhatsApp(data, 'Website Registration');
   });
 
   // Contact form
-  contactForm?.addEventListener('submit', e => {
+  contactForm?.addEventListener('submit', function(e) {
     e.preventDefault();
 
     if (!contactForm.reportValidity()) return;
@@ -78,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
       new FormData(contactForm).entries()
     );
 
-    sendToWhatsApp(data, 'Website enquiry');
+    sendToWhatsApp(data, 'Website Enquiry');
+
     contactForm.reset();
   });
 
@@ -87,12 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
   const navLinks = document.getElementById('navLinks');
 
   menuBtn?.addEventListener('click', () => {
-    navLinks?.classList.toggle('active');
+    navLinks?.classList.toggle('open');
   });
 
   navLinks?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
+      navLinks.classList.remove('open');
     });
   });
 
@@ -114,5 +112,9 @@ document.addEventListener('DOMContentLoaded', () => {alert('Maharashtra Land Hub
 
   // Footer year
   const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
 });
