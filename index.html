@@ -444,4 +444,84 @@
     },
     panvel: {
       title: "Panvel NAINA (TPS)",
-      overview: "Town Planning Schemes 
+      overview: "Town Planning Schemes  (TPS) under NAINA bring structured plots, arterial roads, and amenity spaces compared to unorganized layouts.",
+      connect: "Minutes from Navi Mumbai International Airport, Mumbai–Pune Expressway, and Panvel multimodal hub.",
+      invest: "Prioritize sanctioned TPS notifications, clear demarcation, and encumbrance-free documentation."
+    }
+  };
+
+  let currentProject = "mumbai3";
+  let currentTab = "overview";
+  let isMarathi = false;
+
+  function openProjectModal(key) {
+    currentProject = PROJECTS[key] ? key : "mumbai3";
+    currentTab = "overview";
+    renderProjectModal();
+    document.getElementById("projectModal").classList.add("open");
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    renderProjectModal();
+  }
+
+  function renderProjectModal() {
+    const p = PROJECTS[currentProject];
+    document.getElementById("pmTitle").textContent = p.title;
+    document.getElementById("pmBody").textContent = p[currentTab] || p.overview;
+    ["overview", "connect", "invest"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("active", t === currentTab);
+    });
+  }
+
+  function openLeadModal(projectKey) {
+    const sel = document.getElementById("leadProject");
+    if (projectKey === "pen") sel.value = "Raigad-Pen Growth Centre";
+    else if (projectKey === "panvel") sel.value = "Panvel NAINA (TPS)";
+    else sel.value = "Mumbai 3.0 (MMRDA & Singapore City Master Plan)";
+    document.getElementById("leadModal").classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function backdropClose(e, id) {
+    if (e.target.id === id) closeModal(id);
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    const name = document.getElementById("leadName").value.trim();
+    const phone = document.getElementById("leadPhone").value.trim();
+    const proj = document.getElementById("leadProject").value;
+    const msg = encodeURIComponent(`Hello MAHA RASHTRALAND HUB, Name: ${name}, Phone: ${phone}, Project: ${proj}`);
+    showToast("Details saved. Opening WhatsApp...");
+    closeModal("leadModal");
+    window.open(`https://wa.me/919082605462?text=${msg}`, "_blank", "noopener");
+  }
+
+  function toggleLang() {
+    isMarathi = !isMarathi;
+    document.getElementById("langBtn").textContent = isMarathi ? "English" : "मराठी";
+    document.getElementById("heroTitle").innerHTML = isMarathi
+      ? 'महाराष्ट्राच्या <span>भविष्यातील ग्रोथ हबमध्ये</span> सुरक्षित गुंतवणूक'
+      : 'Secure Investments in Maharashtra\'s <span>Future Growth Hubs</span>';
+    document.getElementById("secTitle").textContent = isMarathi
+      ? "पूर्ण माहितीसाठी कोणत्याही प्रकल्पावर क्लिक करा"
+      : "Click any project to view full details";
+    document.getElementById("fillBtn").textContent = isMarathi ? "माहिती भरा" : "Fill Details";
+  }
+
+  function showToast(text) {
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+  }
+</script>
+</body>
+</html>
+
